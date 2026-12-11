@@ -26,3 +26,9 @@
 
 **/libmlmath_release
 **/libmlmath_debug
+
+## Linux CMake: the Release and Debug build folders of the unit tests in
+## mle-core-env/build/linux/Makefile.tests
+
+/math/linux/*_release/
+/math/linux/*_debug/
