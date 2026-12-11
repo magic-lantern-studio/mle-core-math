@@ -56,8 +56,13 @@ endif()
 # run against libmlmath, which must already be installed in $MLE_ROOT.
 find_package(GTest REQUIRED)
 find_package(Threads REQUIRED)
+if (CMAKE_BUILD_TYPE STREQUAL "Debug")
+  set(names mlmathd mlmath)
+else()
+  set(names mlmath mlmathd)
+endif()
 find_library(MLMATH_LIBRARY
-  NAMES mlmathd mlmath
+  NAMES ${names}
   HINTS $ENV{MLE_ROOT}/lib
   NO_DEFAULT_PATH)
 if (NOT MLMATH_LIBRARY)
