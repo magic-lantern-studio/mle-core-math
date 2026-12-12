@@ -1,0 +1,119 @@
+.TH "math/sine.h" 3 "Version 1.0.0" "mle-core-math" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+math/sine.h \- This file contains the utilities for computing the sine and cosine of a Magic Lantern scalar primitive\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+\fR#include <math/mlmath\&.h>\fP
+.br
+\fR#include <math/scalar\&.h>\fP
+.br
+\fR#include <math/angle\&.h>\fP
+.br
+
+.SS "Macros"
+
+.in +1c
+.ti -1c
+.RI "#define \fBcosf\fP(x)   ((float)cos((double)(x)))"
+.br
+.ti -1c
+.RI "#define \fBfcos\fP(x)   ((float)cos((double)(x)))"
+.br
+.ti -1c
+.RI "#define \fBsinf\fP(x)   ((float)sin((double)(x)))"
+.br
+.ti -1c
+.RI "#define \fBfsin\fP(x)   ((float)sin((double)(x)))"
+.br
+.in -1c
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMlScalar\fP \fBmlSin\fP (const \fBMlScalar\fP x)"
+.br
+.RI "The sine function for a Magic Lantern Scalar primitive [z = sin(x)]\&. "
+.ti -1c
+.RI "\fBMlScalar\fP \fBmlCos\fP (const \fBMlScalar\fP x)"
+.br
+.RI "The cosine function for a Magic Lantern Scalar primitive [z = cos(x)]\&. "
+.ti -1c
+.RI "void \fBmlSinCos\fP (const \fBMlScalar\fP x, \fBMlScalar\fP &s, \fBMlScalar\fP &c)"
+.br
+.RI "A sine and cosine function for a Magic Lantern Scalar primitive [s = sin(x) and c = cos(x)]\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+This file contains the utilities for computing the sine and cosine of a Magic Lantern scalar primitive\&. 
+
+
+.SH "Macro Definition Documentation"
+.PP 
+.SS "#define cosf(x)   ((float)cos((double)(x)))"
+
+.SS "#define fcos(x)   ((float)cos((double)(x)))"
+
+.SS "#define fsin(x)   ((float)sin((double)(x)))"
+
+.SS "#define sinf(x)   ((float)sin((double)(x)))"
+
+.SH "Function Documentation"
+.PP 
+.SS "\fBMlScalar\fP mlCos (const \fBMlScalar\fP x)\fR [inline]\fP"
+
+.PP
+The cosine function for a Magic Lantern Scalar primitive [z = cos(x)]\&. The \fBmlCos()\fP function returns the cosine of x, where x is given in radians\&. The usage should be 'z = mlCos(x)' where z and x are MlScalars\&.
+.PP
+This function is available for both the floating-point and the fixed-point versions of the Magic Lantern Math libraries\&. It is the preferred way for calculating the cosine of a Magic Lantern scalar primitive\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIx\fP A Magic Lantern Scalar primitive\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+The \fBmlCos()\fP function returns a value between -1 and 1 (as a scalar)\&. 
+.RE
+.PP
+
+.SS "\fBMlScalar\fP mlSin (const \fBMlScalar\fP x)\fR [inline]\fP"
+
+.PP
+The sine function for a Magic Lantern Scalar primitive [z = sin(x)]\&. The \fBmlSin()\fP function returns the sine of x, where x is given in radians\&. The usage should be 'z = mlSin(x)' where z and x are MlScalars\&.
+.PP
+This function is available for both the floating-point and the fixed-point versions of the Magic Lantern Math libraries\&. It is the preferred way for calculating the sine of a Magic Lantern scalar primitive\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIx\fP A Magic Lantern Scalar primitive\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+The \fBmlSin()\fP function returns a value between -1 and 1 (as a scalar)\&. 
+.RE
+.PP
+
+.SS "void mlSinCos (const \fBMlScalar\fP x, \fBMlScalar\fP & s, \fBMlScalar\fP & c)\fR [inline]\fP"
+
+.PP
+A sine and cosine function for a Magic Lantern Scalar primitive [s = sin(x) and c = cos(x)]\&. The \fBmlSinCos()\fP function returns the sine of x, where x is given in radians\&. It also returns the cosine of x\&. Essentially, s = sin(x) and c = cos(x)\&. The usage should be 'mlSinCos(x,s,c)' where c, s and x are MlScalars\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIx\fP A Magic Lantern Scalar primitive\&. 
+.br
+\fIs\fP The sine result of x\&. The value is returned as a Magic Lantern Scalar between -1 and 1\&. 
+.br
+\fIc\fP The cosine result of x\&. The value is returned as a Magic Lantern Scalar between -1 and 1\&. 
+.RE
+.PP
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-math from the source code\&.

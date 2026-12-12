@@ -1,0 +1,76 @@
+.TH "math/asine.h" 3 "Version 1.0.0" "mle-core-math" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+math/asine.h \- This file contains the utilities for computing the arc sine and arc cosine of a Magic Lantern scalar primitive\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+\fR#include <math/mlmath\&.h>\fP
+.br
+\fR#include <math/scalar\&.h>\fP
+.br
+\fR#include <math/angle\&.h>\fP
+.br
+\fR#include <math\&.h>\fP
+.br
+
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMlScalar\fP \fBmlAsin\fP (const \fBMlScalar\fP x)"
+.br
+.RI "The arc sine function for a Magic Lantern Scalar primitive [z = arcsin(x)]\&. "
+.ti -1c
+.RI "\fBMlScalar\fP \fBmlAcos\fP (const \fBMlScalar\fP x)"
+.br
+.RI "The arc cosine function for a Magic Lantern Scalar primitive [z = arccos(x)]\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+This file contains the utilities for computing the arc sine and arc cosine of a Magic Lantern scalar primitive\&. 
+
+
+.SH "Function Documentation"
+.PP 
+.SS "\fBMlScalar\fP mlAcos (const \fBMlScalar\fP x)\fR [inline]\fP"
+
+.PP
+The arc cosine function for a Magic Lantern Scalar primitive [z = arccos(x)]\&. The \fBmlAcos()\fP function calculates the arc cosine of x; that is the value whose cosine is x\&. If x falls outside the range -1 to 1, \fBmlAcos()\fP fails and \fBerrno\fP is set\&. The usage should be 'z = mlAcos(x)' where z and x are MlScalars\&.
+.PP
+This function is available for both the floating-point and the fixed-point versions of the Magic Lantern Math libraries\&. It is the preferred way for calculating the arc cosine of a Magic Lantern scalar primitive\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIx\fP A Magic Lantern Scalar primitive\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+The \fBmlAcos()\fP function returns the arc cosine in radians and the value is mathematically defined to be between 0 and PI (inclusive)\&. The return value will be a Magic Lantern scalar primitive\&. 
+.RE
+.PP
+
+.SS "\fBMlScalar\fP mlAsin (const \fBMlScalar\fP x)\fR [inline]\fP"
+
+.PP
+The arc sine function for a Magic Lantern Scalar primitive [z = arcsin(x)]\&. The \fBmlAsin()\fP function calculates the arc sine of x; that is the value whose sine is x\&. If x falls outside the range -1 to 1, \fBmlAsin()\fP fails and \fBerrno\fP is set\&. The usage should be 'z = mlAsin(x)' where z and x are MlScalars\&.
+.PP
+This function is available for both the floating-point and the fixed-point versions of the Magic Lantern Math libraries\&. It is the preferred way for calculating the arc sine of a Magic Lantern scalar primitive\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIx\fP A Magic Lantern Scalar primitive\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+The \fBmlAsin()\fP function returns the arc sine in radians and the value is mathematically defined to be between -PI/2 and PI/2 (inclusive)\&. The return value will be a Magic Lantern scalar primitive\&. 
+.RE
+.PP
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-math from the source code\&.

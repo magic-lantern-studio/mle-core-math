@@ -1,0 +1,80 @@
+.TH "math/atan.h" 3 "Version 1.0.0" "mle-core-math" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+math/atan.h \- This file contains the utilities for computing the arc tangent of a Magic Lantern scalar primitive\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+\fR#include <math/mlmath\&.h>\fP
+.br
+\fR#include <math/scalar\&.h>\fP
+.br
+\fR#include <math/angle\&.h>\fP
+.br
+\fR#include <math\&.h>\fP
+.br
+
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMlScalar\fP \fBmlAtan2\fP (const \fBMlScalar\fP y, const \fBMlScalar\fP x)"
+.br
+.RI "An arc tangent function for a Magic Lantern Scalar primitive [z = atan2(x,y)]\&. "
+.ti -1c
+.RI "\fBMlScalar\fP \fBmlAtan2Quick\fP (const \fBMlScalar\fP y, const \fBMlScalar\fP x)"
+.br
+.RI "An arc tangent function for a Magic Lantern Scalar primitive [z = atan2(x,y)]\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+This file contains the utilities for computing the arc tangent of a Magic Lantern scalar primitive\&. 
+
+
+.SH "Function Documentation"
+.PP 
+.SS "\fBMlScalar\fP mlAtan2 (const \fBMlScalar\fP y, const \fBMlScalar\fP x)\fR [inline]\fP"
+
+.PP
+An arc tangent function for a Magic Lantern Scalar primitive [z = atan2(x,y)]\&. The \fBmlAtan2()\fP function calculates the arc tangent of the two variables x and y\&. It is similar to calculating the arc tangent of y / x, except that the signs of both arguments are used to determine the quadrant of the result\&. The usage should be 'z = mlAtan2(x,y)' where z, y and x are MlScalars\&.
+.PP
+This function is available for both the floating-point and the fixed-point versions of the Magic Lantern Math libraries\&. It is the preferred way for calculating the arc tangent of a Magic Lantern scalar primitive\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIy\fP A Magic Lantern Scalar primitive\&. 
+.br
+\fIx\fP A Magic Lantern Scalar primitive\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+The \fBmlAtan2()\fP function returns the arc tangent in radians and the value is mathematically defined to be between -PI and PI (inclusive)\&. The return value will be a Magic Lantern scalar primitive\&. 
+.RE
+.PP
+
+.SS "\fBMlScalar\fP mlAtan2Quick (const \fBMlScalar\fP y, const \fBMlScalar\fP x)\fR [inline]\fP"
+
+.PP
+An arc tangent function for a Magic Lantern Scalar primitive [z = atan2(x,y)]\&. The \fBmlAtan2Quick()\fP function calculates the arc tangent of the two variables x and y\&. It is similar to calculating the arc tangent of y / x, except that the signs of both arguments are used to determine the quadrant of the result\&. The usage should be 'z = mlAtan2uick(x,y)' where z, y and x are MlScalars\&.
+.PP
+This function is available for both the floating-point and the fixed-point versions of the Magic Lantern Math libraries\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIy\fP A Magic Lantern Scalar primitive\&. 
+.br
+\fIx\fP A Magic Lantern Scalar primitive\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+The \fBmlAtan2Quick()\fP function returns the arc tangent in radians and the value is mathematically defined to be between -PI and PI (inclusive)\&. The return value will be a Magic Lantern scalar primitive\&. The value calculated by \fBmlAtan2Quick()\fP will not be as accurate as that returned by \fBmlAtan2()\fP since it is an approximation\&. 
+.RE
+.PP
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-math from the source code\&.

@@ -1,0 +1,626 @@
+.TH "MlVector3" 3 "Version 1.0.0" "mle-core-math" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MlVector3 \- A vector of three elements\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <vector\&.h>\fP
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMlVector3\fP ()"
+.br
+.RI "Default constructor\&. "
+.ti -1c
+.RI "\fBMlVector3\fP (const \fBMlScalar\fP v[3])"
+.br
+.RI "A constructor given an array of 3 components\&. "
+.ti -1c
+.RI "\fBMlVector3\fP (\fBMlScalar\fP x, \fBMlScalar\fP y, \fBMlScalar\fP z)"
+.br
+.RI "A constructor given 3 individual components\&. "
+.ti -1c
+.RI "int \fBisZero\fP (void) const"
+.br
+.RI "Check whether the vector contains all zeros\&. "
+.ti -1c
+.RI "\fBMlVector3\fP \fBcross\fP (const \fBMlVector3\fP &v) const"
+.br
+.RI "Compute the cross product of this vector with another\&. "
+.ti -1c
+.RI "\fBMlScalar\fP \fBdot\fP (const \fBMlVector3\fP &v) const"
+.br
+.RI "Compute the dot product of this vector with another\&. "
+.ti -1c
+.RI "const \fBMlScalar\fP * \fBgetValue\fP () const"
+.br
+.RI "Get the value of the vector as an array\&. "
+.ti -1c
+.RI "void \fBgetValue\fP (\fBMlScalar\fP &x, \fBMlScalar\fP &y, \fBMlScalar\fP &z) const"
+.br
+.RI "Get the value of the vector as three \fBMlScalar\fP components\&. "
+.ti -1c
+.RI "\fBMlScalar\fP \fBlength\fP () const"
+.br
+.RI "Get the geometric length of the vector\&. "
+.ti -1c
+.RI "\fBMlScalar\fP \fBapproximateLength\fP () const"
+.br
+.RI "Get the approximate length of the vector (+/- 7%)\&. "
+.ti -1c
+.RI "\fBMlScalar\fP \fBnormalize\fP ()"
+.br
+.RI "Normalize the vector\&. "
+.ti -1c
+.RI "\fBMlScalar\fP \fBapproximateNormalize\fP ()"
+.br
+.RI "Normalize the vector\&. "
+.ti -1c
+.RI "void \fBnegate\fP ()"
+.br
+.RI "Negate each component of the vector in place\&. "
+.ti -1c
+.RI "\fBMlVector3\fP & \fBscaleTo\fP (const \fBMlScalar\fP newScale)"
+.br
+.RI "Scale the vector\&. "
+.ti -1c
+.RI "\fBMlVector3\fP & \fBsetValue\fP (const \fBMlScalar\fP v[3])"
+.br
+.RI "Set the value of the vector\&. "
+.ti -1c
+.RI "\fBMlVector3\fP & \fBsetValue\fP (\fBMlScalar\fP x, \fBMlScalar\fP y, \fBMlScalar\fP z)"
+.br
+.RI "Set the value of the vector\&. "
+.ti -1c
+.RI "\fBMlVector3\fP & \fBsetValue\fP (const \fBMlVector3\fP &barycentic, const \fBMlVector3\fP &v0, const \fBMlVector3\fP &v1, const \fBMlVector3\fP &v2)"
+.br
+.RI "Set the value of the vector\&. "
+.ti -1c
+.RI "void \fBgetScale\fP (\fBMlScalar\fP &scale, \fBMlScalar\fP &recipScale) const"
+.br
+.RI "Finds the scale factor to put max value between 1 and TBD\&. "
+.ti -1c
+.RI "\fBMlScalar\fP & \fBoperator[]\fP (int i)"
+.br
+.RI "Accesses indexed component of vector\&. "
+.ti -1c
+.RI "const \fBMlScalar\fP & \fBoperator[]\fP (int i) const"
+.br
+.RI "Accesses indexed component of vector\&. "
+.ti -1c
+.RI "\fBMlVector3\fP & \fBoperator*=\fP (\fBMlScalar\fP d)"
+.br
+.RI "Multiplication operator\&. "
+.ti -1c
+.RI "\fBMlVector3\fP & \fBoperator/=\fP (\fBMlScalar\fP d)"
+.br
+.RI "Division operator\&. "
+.ti -1c
+.RI "\fBMlVector3\fP & \fBoperator+=\fP (\fBMlVector3\fP v)"
+.br
+.RI "Addition operator\&. "
+.ti -1c
+.RI "\fBMlVector3\fP & \fBoperator\-=\fP (\fBMlVector3\fP v)"
+.br
+.RI "Subtraction operator\&. "
+.ti -1c
+.RI "\fBMlVector3\fP \fBoperator\-\fP () const"
+.br
+.RI "Unary negation operator\&. "
+.ti -1c
+.RI "int \fBequals\fP (const \fBMlVector3\fP v, \fBMlScalar\fP tolerance) const"
+.br
+.RI "Equality comparison within given tolerance\&. "
+.ti -1c
+.RI "\fBMlVector3\fP \fBgetClosestAxis\fP () const"
+.br
+.RI "Get the closest axis\&. "
+.in -1c
+.SS "Static Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "static void \fBinterpolate\fP (\fBMlScalar\fP weight, const \fBMlVector3\fP *v0, const \fBMlVector3\fP *v1, \fBMlVector3\fP *result)"
+.br
+.RI "Perform a linear interpolation, aka lerp\&. "
+.in -1c
+.SS "Static Public Attributes"
+
+.in +1c
+.ti -1c
+.RI "static const \fBMlVector3\fP \fBzero\fP"
+.br
+.RI "Obtain a vector whose elements are zero\&. "
+.in -1c
+.SS "Protected Attributes"
+
+.in +1c
+.ti -1c
+.RI "\fBMlScalar\fP \fBvec\fP [3]"
+.br
+.RI "Storage for the vector's components\&. "
+.in -1c
+.SS "Friends"
+
+.in +1c
+.ti -1c
+.RI "\fBMlVector3\fP \fBoperator*\fP (const \fBMlVector3\fP &v, \fBMlScalar\fP d)"
+.br
+.RI "Binary scalar multiplication operator\&. "
+.ti -1c
+.RI "\fBMlVector3\fP \fBoperator*\fP (\fBMlScalar\fP d, const \fBMlVector3\fP &v)"
+.br
+.RI "Binary scalar multiplication operator\&. "
+.ti -1c
+.RI "\fBMlVector3\fP \fBoperator/\fP (const \fBMlVector3\fP &v, \fBMlScalar\fP d)"
+.br
+.RI "Binary scalar division operator\&. "
+.ti -1c
+.RI "\fBMlVector3\fP \fBoperator+\fP (const \fBMlVector3\fP &v1, const \fBMlVector3\fP &v2)"
+.br
+.RI "Binary vector addition operator\&. "
+.ti -1c
+.RI "\fBMlVector3\fP \fBoperator\-\fP (const \fBMlVector3\fP &v1, const \fBMlVector3\fP &v2)"
+.br
+.RI "Binary vector subtraction operator\&. "
+.ti -1c
+.RI "int \fBoperator==\fP (const \fBMlVector3\fP &v1, const \fBMlVector3\fP &v2)"
+.br
+.RI "Equality comparison operator\&. "
+.ti -1c
+.RI "int \fBoperator!=\fP (const \fBMlVector3\fP &v1, const \fBMlVector3\fP &v2)"
+.br
+.RI "Inequality comparison operator\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+A vector of three elements\&. 
+
+\fB\fBMlVector3\fP\fP is a 3D vector used to represent points or directions\&. Each component of the vector is an \fBMlScalar\fP\&. 
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "MlVector3::MlVector3 ()\fR [inline]\fP"
+
+.PP
+Default constructor\&. 
+.SS "MlVector3::MlVector3 (const \fBMlScalar\fP v[3])\fR [inline]\fP"
+
+.PP
+A constructor given an array of 3 components\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIv\fP An array of three \fBMlScalar\fPs representing the x, y, and z components of the vector to construct\&. 
+.RE
+.PP
+
+.SS "MlVector3::MlVector3 (\fBMlScalar\fP x, \fBMlScalar\fP y, \fBMlScalar\fP z)\fR [inline]\fP"
+
+.PP
+A constructor given 3 individual components\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIx\fP The first element of the vector\&. 
+.br
+\fIy\fP The second element of the vector\&. 
+.br
+\fIz\fP The third element of the vector\&. 
+.RE
+.PP
+
+.SH "Member Function Documentation"
+.PP 
+.SS "\fBMlScalar\fP MlVector3::approximateLength () const"
+
+.PP
+Get the approximate length of the vector (+/- 7%)\&. 
+.PP
+\fBReturns\fP
+.RS 4
+A Magic Lantern scalar is returned\&. 
+.RE
+.PP
+
+.SS "\fBMlScalar\fP MlVector3::approximateNormalize ()"
+
+.PP
+Normalize the vector\&. Changes the vector to be approximately unit length\&.
+.PP
+\fBReturns\fP
+.RS 4
+The original length is returned as a Magic Lantern scalar\&. 
+.RE
+.PP
+
+.SS "\fBMlVector3\fP MlVector3::cross (const \fBMlVector3\fP & v) const"
+
+.PP
+Compute the cross product of this vector with another\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIv\fP The other vector to use for computation\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+The right-handed cross product of this vector and another vector is returned\&. 
+.RE
+.PP
+
+.SS "\fBMlScalar\fP MlVector3::dot (const \fBMlVector3\fP & v) const"
+
+.PP
+Compute the dot product of this vector with another\&. 
+.PP
+\fBReturns\fP
+.RS 4
+The dot (inner) product of this vector and another vector is returned\&. 
+.RE
+.PP
+
+.SS "int MlVector3::equals (const \fBMlVector3\fP v, \fBMlScalar\fP tolerance) const"
+
+.PP
+Equality comparison within given tolerance\&. The tolerance is determined by the square of the length of the maximum distance between the two vectors\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIv\fP The other vector to compare\&. 
+.br
+\fItolerance\fP The value to determine equivalance\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+If this vector is equal to the specified vector, v, then 1 will be returned\&. Otherwise 0 will be returned if the vectors are not equal\&. 
+.RE
+.PP
+
+.SS "\fBMlVector3\fP MlVector3::getClosestAxis () const"
+
+.PP
+Get the closest axis\&. Returns principal axis that is closest (based on maximum dot product) to this vector\&.
+.PP
+\fBReturns\fP
+.RS 4
+The axis is returned as a vector\&. 
+.RE
+.PP
+
+.SS "void MlVector3::getScale (\fBMlScalar\fP & scale, \fBMlScalar\fP & recipScale) const"
+
+.PP
+Finds the scale factor to put max value between 1 and TBD\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIscale\fP The output parameter containing the found scale\&. 
+.br
+\fIrecipScale\fP The output parameter containing the reciprocal of the found scale\&. 
+.RE
+.PP
+
+.SS "const \fBMlScalar\fP * MlVector3::getValue () const\fR [inline]\fP"
+
+.PP
+Get the value of the vector as an array\&. 
+.PP
+\fBReturns\fP
+.RS 4
+A pointer to an array of 3 components is returned\&. 
+.RE
+.PP
+
+.SS "void MlVector3::getValue (\fBMlScalar\fP & x, \fBMlScalar\fP & y, \fBMlScalar\fP & z) const"
+
+.PP
+Get the value of the vector as three \fBMlScalar\fP components\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIx\fP The output parameter for the first component\&. 
+.br
+\fIy\fP The output parameter for the second component\&. 
+.br
+\fIz\fP The output parameter for the third component\&. 
+.RE
+.PP
+
+.SS "static void MlVector3::interpolate (\fBMlScalar\fP weight, const \fBMlVector3\fP * v0, const \fBMlVector3\fP * v1, \fBMlVector3\fP * result)\fR [static]\fP"
+
+.PP
+Perform a linear interpolation, aka lerp\&. Set the \fBresult\fP to the interpolation by \fBweight\fP from \fBv0\fP (when weight=0) to \fBv1\fP (when weight=1)\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIweight\fP The control for the interpolation\&. It must be a value from 0 to 1\&. 
+.br
+\fIv0\fP The first vector to interpolate between\&. 
+.br
+\fIv1\fP The second vector to interpolate between\&. 
+.br
+\fIresult\fP A pointer to the interpolated vector is returned\&. 
+.RE
+.PP
+
+.SS "int MlVector3::isZero (void) const"
+
+.PP
+Check whether the vector contains all zeros\&. 
+.PP
+\fBReturns\fP
+.RS 4
+Returns true, 1, if all elements are zero\&. Otherwise false, 0, is returned\&. 
+.RE
+.PP
+
+.SS "\fBMlScalar\fP MlVector3::length () const"
+
+.PP
+Get the geometric length of the vector\&. 
+.PP
+\fBReturns\fP
+.RS 4
+A Magic Lantern scalar is returned\&. 
+.RE
+.PP
+
+.SS "void MlVector3::negate ()"
+
+.PP
+Negate each component of the vector in place\&. 
+.SS "\fBMlScalar\fP MlVector3::normalize ()"
+
+.PP
+Normalize the vector\&. Changes the vector to be unit length, returns original length\&.
+.PP
+\fBReturns\fP
+.RS 4
+The original length is returned as a Magic Lantern scalar\&. 
+.RE
+.PP
+
+.SS "\fBMlVector3\fP & MlVector3::operator*= (\fBMlScalar\fP d)"
+
+.PP
+Multiplication operator\&. This operator performs a component-wise scalar multiplication operation\&.
+.PP
+\fBReturns\fP
+.RS 4
+The result of the multiplication is returned as another vector\&. 
+.RE
+.PP
+
+.SS "\fBMlVector3\fP & MlVector3::operator+= (\fBMlVector3\fP v)"
+
+.PP
+Addition operator\&. This opertaor performs a component-wise vector addition operation\&.
+.PP
+\fBReturns\fP
+.RS 4
+The result of the addition is returned as another vector\&. 
+.RE
+.PP
+
+.SS "\fBMlVector3\fP MlVector3::operator\- () const"
+
+.PP
+Unary negation operator\&. This operator performs a nondestructive unary negation operation\&.
+.PP
+\fBReturns\fP
+.RS 4
+The result of the negation is returned as another vector\&. 
+.RE
+.PP
+
+.SS "\fBMlVector3\fP & MlVector3::operator\-= (\fBMlVector3\fP v)"
+
+.PP
+Subtraction operator\&. This operator performs a component-wise vector subtraction operation\&.
+.PP
+\fBReturns\fP
+.RS 4
+The result of the subtraction is returned as another vector\&. 
+.RE
+.PP
+
+.SS "\fBMlVector3\fP & MlVector3::operator/= (\fBMlScalar\fP d)\fR [inline]\fP"
+
+.PP
+Division operator\&. This operator performs a component-wise scalar division operation\&.
+.PP
+\fBReturns\fP
+.RS 4
+The result of the division is returned as another vector\&. 
+.RE
+.PP
+
+.SS "\fBMlScalar\fP & MlVector3::operator[] (int i)\fR [inline]\fP"
+
+.PP
+Accesses indexed component of vector\&. 
+.SS "const \fBMlScalar\fP & MlVector3::operator[] (int i) const\fR [inline]\fP"
+
+.PP
+Accesses indexed component of vector\&. 
+.SS "\fBMlVector3\fP & MlVector3::scaleTo (const \fBMlScalar\fP newScale)"
+
+.PP
+Scale the vector\&. Changes the vector to have length of input scale factor\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fInewScale\fP The input scale factor\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+The scaled vector is returned\&. 
+.RE
+.PP
+
+.SS "\fBMlVector3\fP & MlVector3::setValue (const \fBMlScalar\fP v[3])\fR [inline]\fP"
+
+.PP
+Set the value of the vector\&. Sets the value of the vector from an array of 3 components\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIv\fP An array of three \fBMlScalar\fPs representing the x, y, and z components of the vector\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A reference to this vector is returned\&. 
+.RE
+.PP
+
+.SS "\fBMlVector3\fP & MlVector3::setValue (const \fBMlVector3\fP & barycentic, const \fBMlVector3\fP & v0, const \fBMlVector3\fP & v1, const \fBMlVector3\fP & v2)"
+
+.PP
+Set the value of the vector\&. Sets the value of the vector to be a convex combination of 3 other vectors, using barycentic coordinates\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIbarycentic\fP The barycentic coordinates\&. 
+.br
+\fIv0\fP The first vector\&. 
+.br
+\fIv1\fP The second vector\&. 
+.br
+\fIv2\fP The third vector\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A reference to this vector is returned\&. 
+.RE
+.PP
+
+.SS "\fBMlVector3\fP & MlVector3::setValue (\fBMlScalar\fP x, \fBMlScalar\fP y, \fBMlScalar\fP z)\fR [inline]\fP"
+
+.PP
+Set the value of the vector\&. Sets the value of the vector from 3 individual components
+.PP
+\fBParameters\fP
+.RS 4
+\fIx\fP The first element of the vector\&. 
+.br
+\fIy\fP The second element of the vector\&. 
+.br
+\fIz\fP The third element of the vector\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A reference to this vector is returned\&. 
+.RE
+.PP
+
+.SH "Friends And Related Symbol Documentation"
+.PP 
+.SS "int operator!= (const \fBMlVector3\fP & v1, const \fBMlVector3\fP & v2)\fR [friend]\fP"
+
+.PP
+Inequality comparison operator\&. This operator is used to determine whether two vectors are not equal\&.
+.PP
+\fBReturns\fP
+.RS 4
+If the vectors are not equal, then 1 will be returned\&. Oterwise 0 will be returned if the vectors are equal\&. 
+.RE
+.PP
+
+.SS "\fBMlVector3\fP operator* (const \fBMlVector3\fP & v, \fBMlScalar\fP d)\fR [friend]\fP"
+
+.PP
+Binary scalar multiplication operator\&. This operator performs a component-wise binary scalar multiplication operation\&.
+.PP
+\fBReturns\fP
+.RS 4
+The result of the multiplication is returned as another vector\&. 
+.RE
+.PP
+
+.SS "\fBMlVector3\fP operator* (\fBMlScalar\fP d, const \fBMlVector3\fP & v)\fR [friend]\fP"
+
+.PP
+Binary scalar multiplication operator\&. This operator peforms a component-wise binary scalar multiplication operation\&.
+.PP
+\fBReturns\fP
+.RS 4
+The result of the multiplication is returned as another vector\&. 
+.RE
+.PP
+
+.SS "\fBMlVector3\fP operator+ (const \fBMlVector3\fP & v1, const \fBMlVector3\fP & v2)\fR [friend]\fP"
+
+.PP
+Binary vector addition operator\&. This operator performs a component-wise binary vector addition operation\&.
+.PP
+\fBReturns\fP
+.RS 4
+The result of the addition is returned as another vector\&. 
+.RE
+.PP
+
+.SS "\fBMlVector3\fP operator\- (const \fBMlVector3\fP & v1, const \fBMlVector3\fP & v2)\fR [friend]\fP"
+
+.PP
+Binary vector subtraction operator\&. This operator performs a component-wise binary vector subtraction operation\&.
+.PP
+\fBReturns\fP
+.RS 4
+The result of the subtraction is returned as another vector\&. 
+.RE
+.PP
+
+.SS "\fBMlVector3\fP operator/ (const \fBMlVector3\fP & v, \fBMlScalar\fP d)\fR [friend]\fP"
+
+.PP
+Binary scalar division operator\&. This operator performs a component-wise binary scalar division operation\&.
+.PP
+\fBReturns\fP
+.RS 4
+The result of the division is returned as another vector\&. 
+.RE
+.PP
+
+.SS "int operator== (const \fBMlVector3\fP & v1, const \fBMlVector3\fP & v2)\fR [friend]\fP"
+
+.PP
+Equality comparison operator\&. This operator is used to determine whether two vectors are equal\&.
+.PP
+\fBReturns\fP
+.RS 4
+If the vectors are equal, then 1 will be returned\&. Otherwise 0 will be returned if the vectors are not equal\&. 
+.RE
+.PP
+
+.SH "Member Data Documentation"
+.PP 
+.SS "\fBMlScalar\fP MlVector3::vec[3]\fR [protected]\fP"
+
+.PP
+Storage for the vector's components\&. 
+.SS "const \fBMlVector3\fP MlVector3::zero\fR [static]\fP"
+
+.PP
+Obtain a vector whose elements are zero\&. This method is used to obtain a 3d origin (0, 0, 0)\&.
+.PP
+\fBReturns\fP
+.RS 4
+A vector is returned\&. 
+.RE
+.PP
+
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-math from the source code\&.

@@ -1,0 +1,623 @@
+.TH "math/scalar.h" 3 "Version 1.0.0" "mle-core-math" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+math/scalar.h \- This file contains the utilities and definitions for the Magic Lantern Scalar primitive, \fBMlScalar\fP\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+\fR#include <math/mlmath\&.h>\fP
+.br
+\fR#include <math\&.h>\fP
+.br
+\fR#include <mle/mlAssert\&.h>\fP
+.br
+
+.SS "Macros"
+
+.in +1c
+.ti -1c
+.RI "#define \fBML_MATH_STDCALL\fP"
+.br
+.ti -1c
+.RI "#define \fBML_FIXED_RADIX\fP   16"
+.br
+.ti -1c
+.RI "#define \fBML_SCALAR\fP(x)   ((\fBMlScalar\fP)(x))"
+.br
+.ti -1c
+.RI "#define \fBML_SCALAR_TWO\fP   \fBML_SCALAR\fP(2\&.0f)"
+.br
+.ti -1c
+.RI "#define \fBML_SCALAR_ONE\fP   \fBML_SCALAR\fP(1\&.0f)"
+.br
+.ti -1c
+.RI "#define \fBML_SCALAR_HALF\fP   \fBML_SCALAR\fP(0\&.5f)"
+.br
+.ti -1c
+.RI "#define \fBML_SCALAR_ZERO\fP   \fBML_SCALAR\fP(0\&.0f)"
+.br
+.ti -1c
+.RI "#define \fBML_SCALAR_TWO_PI\fP   \fBML_SCALAR\fP(6\&.2831853071795864f)"
+.br
+.ti -1c
+.RI "#define \fBML_SCALAR_PI\fP   \fBML_SCALAR\fP(3\&.14159265358979323f)"
+.br
+.ti -1c
+.RI "#define \fBML_SCALAR_PI_HALF\fP   \fBML_SCALAR\fP(1\&.57079632679489661923f)"
+.br
+.ti -1c
+.RI "#define \fBML_SCALAR_PI_FOURTH\fP   \fBML_SCALAR\fP(0\&.7853981633974483075f)"
+.br
+.ti -1c
+.RI "#define \fBML_SCALAR_EPSILON\fP   \fBML_SCALAR\fP(1\&.0e\-7)"
+.br
+.ti -1c
+.RI "#define \fBML_SCALAR_MAX\fP   \fBML_SCALAR\fP(1\&.0e+38)"
+.br
+.ti -1c
+.RI "#define \fBDEG2RAD\fP   \fBML_SCALAR\fP(0\&.01745329251994329500f)"
+.br
+.ti -1c
+.RI "#define \fBRAD2DEG\fP   \fBML_SCALAR\fP(57\&.2957795130823234020f)"
+.br
+.ti -1c
+.RI "#define \fBCC_TYPE_CONVERSION_RFE_263512_FIXED\fP   1"
+.br
+.ti -1c
+.RI "#define \fBTRUE\fP   1"
+.br
+.ti -1c
+.RI "#define \fBFALSE\fP   0"
+.br
+.in -1c
+.SS "Typedefs"
+
+.in +1c
+.ti -1c
+.RI "typedef float \fBMlScalar\fP"
+.br
+.in -1c
+.SS "Enumerations"
+
+.in +1c
+.ti -1c
+.RI "enum \fBMlScalarType\fP { \fBML_SCALAR_FLOAT\fP, \fBML_SCALAR_FIXED_16_16\fP, \fBML_SCALAR_FIXED_20_12\fP }"
+.br
+.RI "An enumeration for specifying the \fBMlScalar\fP type\&. "
+.in -1c
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMlScalar\fP \fBmlMul\fP (const \fBMlScalar\fP x, const \fBMlScalar\fP y)"
+.br
+.RI "Multiply two Magic Lantern Scalar primitives [z = x * y]\&. "
+.ti -1c
+.RI "\fBMlScalar\fP \fBmlMulMul\fP (const \fBMlScalar\fP x, const \fBMlScalar\fP y, const \fBMlScalar\fP z)"
+.br
+.RI "Multiply three Magic Lantern Scalar primitives [v = x * y * z]\&. "
+.ti -1c
+.RI "\fBMlScalar\fP \fBmlMulBy\fP (\fBMlScalar\fP &x, const \fBMlScalar\fP y)"
+.br
+.RI "Multiply a Magic Lantern Scalar primitive by another scalar [x *= y]\&. "
+.ti -1c
+.RI "\fBMlScalar\fP \fBmlDiv\fP (const \fBMlScalar\fP x, const \fBMlScalar\fP y)"
+.br
+.RI "Divide a Magic Lantern Scalar primitive by another [z = x / y]\&. "
+.ti -1c
+.RI "\fBMlScalar\fP \fBmlDivBy\fP (\fBMlScalar\fP &x, const \fBMlScalar\fP y)"
+.br
+.RI "Divide a Magic Lantern Scalar primitive by another [x /= y]\&. "
+.ti -1c
+.RI "\fBMlScalar\fP \fBmlMulDiv\fP (const \fBMlScalar\fP x, const \fBMlScalar\fP y, const \fBMlScalar\fP z)"
+.br
+.RI "Multiply a Magic Lantern Scalar primitive by another and then divide by a third scalar [w = x * y / z]\&. "
+.ti -1c
+.RI "\fBMlScalar\fP \fBmlReciprocal\fP (const \fBMlScalar\fP x)"
+.br
+.RI "Calculate the reciprocal value of a Magic Lantern Scalar [z = 1\&.0 / x]\&. "
+.ti -1c
+.RI "\fBMlScalar\fP \fBmlRecipSqrt\fP (const \fBMlScalar\fP x)"
+.br
+.RI "Calculate the reciprocal value of the square-root of a Magic Lantern Scalar [z = 1\&.0 / sqrt(x)]\&. "
+.ti -1c
+.RI "\fBMlScalar\fP \fBmlAbs\fP (const \fBMlScalar\fP x)"
+.br
+.RI "Compute the absolute value of a Magic Lantern Scalar [z = abs(x)]\&. "
+.ti -1c
+.RI "\fBMlScalar\fP \fBmlMax\fP (const \fBMlScalar\fP x, const \fBMlScalar\fP y)"
+.br
+.RI "Determine the maiximum value for two Magic Lantern Scalars [z = MAX(x,y)]\&. "
+.ti -1c
+.RI "\fBMlScalar\fP \fBmlSign\fP (const \fBMlScalar\fP x)"
+.br
+.RI "Compute the sign of the specified Magic Lantern Scalar [z = sign(x)]\&. "
+.ti -1c
+.RI "\fBMlScalar\fP \fBmlSqrt\fP (const \fBMlScalar\fP x)"
+.br
+.RI "Compute the sqare-root of a Magic Lantern Scalar [z = sqrt(x)]\&. "
+.ti -1c
+.RI "\fBMlScalar\fP \fBmlSquare\fP (const \fBMlScalar\fP x)"
+.br
+.RI "Compute the sqare of a Magic Lantern Scalar [z = x * x]\&. "
+.ti -1c
+.RI "int \fBmlEqualAbsErr\fP (const \fBMlScalar\fP x, const \fBMlScalar\fP y, const int tolMagnitude)"
+.br
+.RI "Determine whether two Magic Lantern Scalars are equal within a tolerance of (ML_SCALAR_EPSILON * 2**tolMagnitude)\&. "
+.ti -1c
+.RI "\fBMlScalar\fP \fBmlFloor\fP (const \fBMlScalar\fP x)"
+.br
+.RI "Compute the largest integral value not greater than the specified argument, \fBx\fP\&. "
+.ti -1c
+.RI "\fBMlScalar\fP \fBmlCeil\fP (const \fBMlScalar\fP x)"
+.br
+.RI "Compute the smallest integral value not less than the specified argument, \fBx\fP\&. "
+.ti -1c
+.RI "\fBMlScalar\fP \fBmlTrunc\fP (const \fBMlScalar\fP x)"
+.br
+.RI "This routine will round to an integer, towards zero\&. "
+.ti -1c
+.RI "int \fBML_MATH_STDCALL\fP \fBmlScalarIsFloat\fP (void)"
+.br
+.ti -1c
+.RI "int \fBML_MATH_STDCALL\fP \fBmlScalarIsMathDebug\fP (void)"
+.br
+.ti -1c
+.RI "\fBMlScalar\fP \fBML_MATH_STDCALL\fP \fBmlFloatToScalar\fP (const float)"
+.br
+.ti -1c
+.RI "\fBMlScalar\fP \fBmlLongToScalar\fP (const long)"
+.br
+.ti -1c
+.RI "\fBMlScalar\fP \fBmlScalarSetValue\fP (const long)"
+.br
+.ti -1c
+.RI "float \fBmlScalarGetValue\fP (const \fBMlScalar\fP number)"
+.br
+.ti -1c
+.RI "\fBMlScalar\fP \fBmlScalarSetValue\fP (const float val)"
+.br
+.ti -1c
+.RI "long \fBmlScalarToLong\fP (const \fBMlScalar\fP number)"
+.br
+.ti -1c
+.RI "float \fBML_MATH_STDCALL\fP \fBmlScalarToFloat\fP (const \fBMlScalar\fP operand)"
+.br
+.ti -1c
+.RI "\fBMlScalar\fP \fBmlPowInt\fP (const \fBMlScalar\fP x, const int i)"
+.br
+.RI "Compute the power of a Magic Lantern Scalar [z = x ^ i]\&. "
+.ti -1c
+.RI "float \fBML_MATH_STDCALL\fP \fBmlFixedToFloat\fP (long val)"
+.br
+.ti -1c
+.RI "long \fBML_MATH_STDCALL\fP \fBmlFloatToFixed\fP (float f)"
+.br
+.in -1c
+.SH "Detailed Description"
+.PP 
+This file contains the utilities and definitions for the Magic Lantern Scalar primitive, \fBMlScalar\fP\&. 
+
+
+.SS "Fixed Point vs Floating Point Arithmetic "
+.PP
+A number of macros are used to control the definition and behavior of a Magic Lantern scalar\&. For fixed-point behavior, the \fBML_FIXED_POINT\fP and \fBML_FIXED_RADIX\fP macros need to be defined\&. 
+.PP
+If ML_FIXED_POINT=1: Causes invocation of fixed-point code for \fBMlScalar\fP\&. 
+.PP
+If ML_FIXED_POINT=0: Causes invocation of floating-point code for \fBMlScalar\fP\&. 
+.PP
+Valid values for ML_FIXED_RADIX are 16 or 12\&. If ML_FIXED_RADIX is set to 16, then the format of the scalar will be 16\&.16\&. If the ML_FIXED_RADIX is set to 12 then the format of the scalar will be 20\&.12\&. If the ML_FIXED_RADIX macro is not set, then the radix format will be set to 16\&. 
+.PP
+.SS "Debugging Support "
+.PP
+If ML_MATH_DEBUG=1: Accepts only legal fixed-point code\&. Prevents float*MlScalar and a variety of other bad practices\&. 
+.PP
+ML_MATH_DEBUG=0: Uses no C++ error-checking classes\&. The C++ compiler might let pass some incorrect fixed-point practices, but execution speed is maximized\&. 
+.SH "Macro Definition Documentation"
+.PP 
+.SS "#define CC_TYPE_CONVERSION_RFE_263512_FIXED   1"
+
+.SS "#define DEG2RAD   \fBML_SCALAR\fP(0\&.01745329251994329500f)"
+
+.SS "#define FALSE   0"
+
+.SS "#define ML_FIXED_RADIX   16"
+
+.SS "#define ML_MATH_STDCALL"
+
+.SS "#define ML_SCALAR(x)   ((\fBMlScalar\fP)(x))"
+
+.SS "#define ML_SCALAR_EPSILON   \fBML_SCALAR\fP(1\&.0e\-7)"
+
+.SS "#define ML_SCALAR_HALF   \fBML_SCALAR\fP(0\&.5f)"
+
+.SS "#define ML_SCALAR_MAX   \fBML_SCALAR\fP(1\&.0e+38)"
+
+.SS "#define ML_SCALAR_ONE   \fBML_SCALAR\fP(1\&.0f)"
+
+.SS "#define ML_SCALAR_PI   \fBML_SCALAR\fP(3\&.14159265358979323f)"
+
+.SS "#define ML_SCALAR_PI_FOURTH   \fBML_SCALAR\fP(0\&.7853981633974483075f)"
+
+.SS "#define ML_SCALAR_PI_HALF   \fBML_SCALAR\fP(1\&.57079632679489661923f)"
+
+.SS "#define ML_SCALAR_TWO   \fBML_SCALAR\fP(2\&.0f)"
+
+.SS "#define ML_SCALAR_TWO_PI   \fBML_SCALAR\fP(6\&.2831853071795864f)"
+
+.SS "#define ML_SCALAR_ZERO   \fBML_SCALAR\fP(0\&.0f)"
+
+.SS "#define RAD2DEG   \fBML_SCALAR\fP(57\&.2957795130823234020f)"
+
+.SS "#define TRUE   1"
+
+.SH "Typedef Documentation"
+.PP 
+.SS "typedef float \fBMlScalar\fP"
+
+.SH "Enumeration Type Documentation"
+.PP 
+.SS "enum \fBMlScalarType\fP"
+
+.PP
+An enumeration for specifying the \fBMlScalar\fP type\&. 
+.PP
+\fBEnumerator\fP
+.in +1c
+.TP
+\fB\fIML_SCALAR_FLOAT \fP\fP
+The type is floating-point\&. 
+.TP
+\fB\fIML_SCALAR_FIXED_16_16 \fP\fP
+The type is fixed-point, format is 16\&.16\&. 
+.TP
+\fB\fIML_SCALAR_FIXED_20_12 \fP\fP
+The type is fixed-point, format is 20\&.12\&. 
+.SH "Function Documentation"
+.PP 
+.SS "\fBMlScalar\fP mlAbs (const \fBMlScalar\fP x)\fR [inline]\fP"
+
+.PP
+Compute the absolute value of a Magic Lantern Scalar [z = abs(x)]\&. The \fBmlAbs()\fP function is used to determine the absolute value of x\&. The usage should be 'z = mlAbs(x)' where z and x are \fBMlScalar\fPs\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIx\fP The scalar to calculate the absolute value of\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A Magic Lantern Scalar is returned\&. 
+.RE
+.PP
+
+.SS "\fBMlScalar\fP mlCeil (const \fBMlScalar\fP x)\fR [inline]\fP"
+
+.PP
+Compute the smallest integral value not less than the specified argument, \fBx\fP\&. The \fBmlCeil()\fP function will round x up to the nearest integer\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIx\fP The scalar to round\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+The rounded integer value is returned as a scalar\&. If x is integral or infinite, x itself is returned\&. 
+.RE
+.PP
+
+.SS "\fBMlScalar\fP mlDiv (const \fBMlScalar\fP x, const \fBMlScalar\fP y)\fR [inline]\fP"
+
+.PP
+Divide a Magic Lantern Scalar primitive by another [z = x / y]\&. The \fBmlDiv()\fP function is used to divide one scalar by another\&. The usage should be 'z = mlDiv(x,y)' where z, y and x are \fBMlScalar\fPs\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIx\fP The first operand\&. 
+.br
+\fIy\fP The second operand\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A Magic Lantern Scalar is returned, the division of the scalar x by y\&. 
+.RE
+.PP
+
+.SS "\fBMlScalar\fP mlDivBy (\fBMlScalar\fP & x, const \fBMlScalar\fP y)\fR [inline]\fP"
+
+.PP
+Divide a Magic Lantern Scalar primitive by another [x /= y]\&. The \fBmlDivBy()\fP function is used to divide one scalar by another\&. The usage should be 'z = mlDivBy(x,y)' where z, y and x are \fBMlScalar\fPs\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIx\fP The first operand\&. 
+.br
+\fIy\fP The second operand\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A Magic Lantern Scalar is returned, the division of the scalar x by y\&. x will be modified to contain the result of the division\&. 
+.RE
+.PP
+
+.SS "int mlEqualAbsErr (const \fBMlScalar\fP x, const \fBMlScalar\fP y, const int tolMagnitude)\fR [inline]\fP"
+
+.PP
+Determine whether two Magic Lantern Scalars are equal within a tolerance of (ML_SCALAR_EPSILON * 2**tolMagnitude)\&. An equivalent equation would be [z = (|x - y| <= ULP * 2**tolMagnitude)]\&.
+.PP
+The mlEqualAbsError()function is used to compute whether to scalars are equal within a specified tolerance\&.
+.PP
+In fixed point this means that |x-y| differ by at most tolMagnitude bits\&. We also do absolute error for floating-point, so that the two are more interchangeable\&.
+.PP
+XXX - We should also implement a relative error checker for the floating-point minded\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIx\fP The first scalar to comapare\&. 
+.br
+\fIy\fP The second scalar to comapre\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+1 will be returned if the two scalars are equal\&. Otherwise 0 will be returned\&. 
+.RE
+.PP
+
+.SS "float \fBML_MATH_STDCALL\fP mlFixedToFloat (long val)"
+
+.SS "long \fBML_MATH_STDCALL\fP mlFloatToFixed (float f)"
+
+.SS "\fBMlScalar\fP \fBML_MATH_STDCALL\fP mlFloatToScalar (const float operand)\fR [extern]\fP, \fR [inline]\fP"
+
+.SS "\fBMlScalar\fP mlFloor (const \fBMlScalar\fP x)\fR [inline]\fP"
+
+.PP
+Compute the largest integral value not greater than the specified argument, \fBx\fP\&. The \fBmlFloor()\fP function will round x down to the nearest integer\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIx\fP The scalar to round\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+The rounded integer value is returned as a scalar\&. If x is integral or infinite, x itself is returned\&. 
+.RE
+.PP
+
+.SS "\fBMlScalar\fP mlLongToScalar (const long number)\fR [extern]\fP, \fR [inline]\fP"
+
+.SS "\fBMlScalar\fP mlMax (const \fBMlScalar\fP x, const \fBMlScalar\fP y)\fR [inline]\fP"
+
+.PP
+Determine the maiximum value for two Magic Lantern Scalars [z = MAX(x,y)]\&. The \fBmlMax()\fP function is used to determine the maximum value of two scalars\&. The usage should be 'z = mlMax(x,y)' where z, x and y are \fBMlScalar\fPs\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIx\fP The first scalar to compare\&. 
+.br
+\fIy\fP The second scalar to compare\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A Magic Lantern Scalar is returned, either x or y, whichever is larger\&. 
+.RE
+.PP
+
+.SS "\fBMlScalar\fP mlMul (const \fBMlScalar\fP x, const \fBMlScalar\fP y)\fR [inline]\fP"
+
+.PP
+Multiply two Magic Lantern Scalar primitives [z = x * y]\&. The \fBmlMul()\fP function is used to multiply two scalars together\&. The usage should be 'z = mlMul(x,y)' where z, y and x are \fBMlScalar\fPs\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIx\fP The first operand\&. 
+.br
+\fIy\fP The second operand\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A Magic Lantern Scalar is returned, the product of the input values x and y\&. 
+.RE
+.PP
+
+.SS "\fBMlScalar\fP mlMulBy (\fBMlScalar\fP & x, const \fBMlScalar\fP y)\fR [inline]\fP"
+
+.PP
+Multiply a Magic Lantern Scalar primitive by another scalar [x *= y]\&. The \fBmlMulBy()\fP function is used to multiply two scalars together\&. The usage should be 'z = mlMulBy(x,y)' where z, y and x are \fBMlScalar\fPs\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIx\fP The first operand\&. 
+.br
+\fIy\fP The second operand\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A Magic Lantern Scalar is returned, the product of the input values x and y\&. x will be modified to contain the result of the multiplication\&. 
+.RE
+.PP
+
+.SS "\fBMlScalar\fP mlMulDiv (const \fBMlScalar\fP x, const \fBMlScalar\fP y, const \fBMlScalar\fP z)\fR [inline]\fP"
+
+.PP
+Multiply a Magic Lantern Scalar primitive by another and then divide by a third scalar [w = x * y / z]\&. The \fBmlMulDiv()\fP function is used to multiply two scalars and then divide by a third scalar\&. The usage should be 'w = mlMulDiv(x,y,z)' where w, z, y and x are \fBMlScalar\fPs\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIx\fP The first multiplication operand\&. 
+.br
+\fIy\fP The second multiplication operand\&. 
+.br
+\fIy\fP The third operand used for division\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A Magic Lantern Scalar is returned 
+.RE
+.PP
+
+.SS "\fBMlScalar\fP mlMulMul (const \fBMlScalar\fP x, const \fBMlScalar\fP y, const \fBMlScalar\fP z)\fR [inline]\fP"
+
+.PP
+Multiply three Magic Lantern Scalar primitives [v = x * y * z]\&. The mlMuMull() function is used to multiply three scalars together\&. The usage should be 'v = mlMulMul(x,y,z)' where v, z, y and x are \fBMlScalar\fPs\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIx\fP The first operand\&. 
+.br
+\fIy\fP The second operand\&. 
+.br
+\fIz\fP The third operand\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A Magic Lantern Scalar is returned, the product of the input values x, y and z\&. 
+.RE
+.PP
+
+.SS "\fBMlScalar\fP mlPowInt (const \fBMlScalar\fP x, const int i)"
+
+.PP
+Compute the power of a Magic Lantern Scalar [z = x ^ i]\&. The \fBmlPowInt()\fP function is used to determine the value of a scalar raised to the ith power\&. The usage should be 'z = mlPowInt(x,i)', where z and x are \fBMlScalar\fPs and i is an integer\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIx\fP The scalar to compute the power of\&. 
+.br
+\fIi\fP The scale to raise the power to\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A Magic Lantern scalar is returned\&. 
+.RE
+.PP
+
+.SS "\fBMlScalar\fP mlReciprocal (const \fBMlScalar\fP x)\fR [inline]\fP"
+
+.PP
+Calculate the reciprocal value of a Magic Lantern Scalar [z = 1\&.0 / x]\&. The \fBmlReciprocal()\fP function is used to determine the reciprocal value of x\&. The usage should be 'z = mlReciprocal(x)' where z and x are \fBMlScalar\fPs\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIx\fP The scalar to calculate the reciprocal of\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A Magic Lantern Scalar is returned\&. 
+.RE
+.PP
+
+.SS "\fBMlScalar\fP mlRecipSqrt (const \fBMlScalar\fP x)\fR [inline]\fP"
+
+.PP
+Calculate the reciprocal value of the square-root of a Magic Lantern Scalar [z = 1\&.0 / sqrt(x)]\&. The \fBmlRecipSqrt()\fP function is used to determine the reciprocal value of the sqrt(x)\&. The usage should be 'z = mlRecipSqrt(x)' where z and x are \fBMlScalar\fBs\&.\fP\fP
+.PP
+\fB\fB
+.PP
+\fBParameters\fP
+.RS 4
+\fIx\fP The scalar to calculate the reciprocal of\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A Magic Lantern Scalar is returned\&. 
+.RE
+.PP
+\fP\fP
+.SS "float mlScalarGetValue (const \fBMlScalar\fP number)\fR [inline]\fP"
+
+.SS "int \fBML_MATH_STDCALL\fP mlScalarIsFloat (void)"
+
+.SS "int \fBML_MATH_STDCALL\fP mlScalarIsMathDebug (void)"
+
+.SS "\fBMlScalar\fP mlScalarSetValue (const float val)\fR [inline]\fP"
+
+.SS "\fBMlScalar\fP mlScalarSetValue (const long)\fR [extern]\fP"
+
+.SS "float \fBML_MATH_STDCALL\fP mlScalarToFloat (const \fBMlScalar\fP operand)\fR [inline]\fP"
+
+.SS "long mlScalarToLong (const \fBMlScalar\fP number)\fR [inline]\fP"
+
+.SS "\fBMlScalar\fP mlSign (const \fBMlScalar\fP x)\fR [inline]\fP"
+
+.PP
+Compute the sign of the specified Magic Lantern Scalar [z = sign(x)]\&. The \fBmlSign()\fP fucntion is used to determine the sign of a scalar\&. The usage should be 'z = mlSign(x)', where z and x are \fBMlScalar\fPs\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIx\fP The scalar to check\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+If the scalar is 0, then \fBML_SCALAR_ZERO\fP is reuturned\&. If the scalar is negative, then -\fBML_SCALAR_ONE\fP is returned\&. If the scalar is positive, then \fBML_SCALAR_ONE\fP is returned\&. 
+.RE
+.PP
+
+.SS "\fBMlScalar\fP mlSqrt (const \fBMlScalar\fP x)\fR [inline]\fP"
+
+.PP
+Compute the sqare-root of a Magic Lantern Scalar [z = sqrt(x)]\&. The \fBmlSqrt()\fP function is used to determine the non-negative square-root of a scalar\&. The usage should be 'z = mlSqrt(x)', where z and x are \fBMlScalar\fPs\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIx\fP The scalar to compute the square-root of\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+The square-root of the specified scalar is returned\&. 
+.RE
+.PP
+
+.SS "\fBMlScalar\fP mlSquare (const \fBMlScalar\fP x)\fR [inline]\fP"
+
+.PP
+Compute the sqare of a Magic Lantern Scalar [z = x * x]\&. The \fBmlSquare()\fP function is used to determine the square of a scalar\&. The usage should be 'z = mlSquare(x)', where z and x are \fBMlScalar\fPs\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIx\fP The scalar to compute the square of\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+The square of the specified scalar is returned\&. 
+.RE
+.PP
+
+.SS "\fBMlScalar\fP mlTrunc (const \fBMlScalar\fP x)\fR [inline]\fP"
+
+.PP
+This routine will round to an integer, towards zero\&. The \fBmlTrunc()\fP function will round x to the nearest integer not larger in absolute value\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIx\fP The scalar to truncate\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+The rounded integer value is returned as a scalar\&. If x is integral, infinite or NaN, x itself is returned\&. 
+.RE
+.PP
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-math from the source code\&.

@@ -1,0 +1,73 @@
+.TH "math/transfrm.h" 3 "Version 1.0.0" "mle-core-math" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+math/transfrm.h \- This file provides utility for 4x3 Affine Matrix Transformations\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+\fR#include <math/mlmath\&.h>\fP
+.br
+\fR#include <math/scalar\&.h>\fP
+.br
+\fR#include <math/vector\&.h>\fP
+.br
+\fR#include <math/rotation\&.h>\fP
+.br
+
+.SS "Classes"
+
+.in +1c
+.ti -1c
+.RI "struct \fB_MlTrans\fP"
+.br
+.RI "A container for the elements of a transform\&. "
+.ti -1c
+.RI "class \fBMlTransform\fP"
+.br
+.RI "Specifies a transform, used to define a transformatin of a 3D object\&. "
+.in -1c
+.SS "Macros"
+
+.in +1c
+.ti -1c
+.RI "#define \fBTRUE\fP   1"
+.br
+.ti -1c
+.RI "#define \fBFALSE\fP   0"
+.br
+.ti -1c
+.RI "#define \fBDEG2RAD\fP   \fBML_SCALAR\fP(0\&.01745329251994329500d)"
+.br
+.in -1c
+.SS "Typedefs"
+
+.in +1c
+.ti -1c
+.RI "typedef struct \fB_MlTrans\fP \fBMlTrans\fP"
+.br
+.RI "A container for the elements of a transform\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+This file provides utility for 4x3 Affine Matrix Transformations\&. 
+
+
+.SH "Macro Definition Documentation"
+.PP 
+.SS "#define DEG2RAD   \fBML_SCALAR\fP(0\&.01745329251994329500d)"
+
+.SS "#define FALSE   0"
+
+.SS "#define TRUE   1"
+
+.SH "Typedef Documentation"
+.PP 
+.SS "typedef struct \fB_MlTrans\fP \fBMlTrans\fP"
+
+.PP
+A container for the elements of a transform\&. 
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-math from the source code\&.

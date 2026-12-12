@@ -1,0 +1,545 @@
+.TH "MlRotation" 3 "Version 1.0.0" "mle-core-math" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MlRotation \- Specifies a rotation, used to define the orientation of a 3D object\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <rotation\&.h>\fP
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMlRotation\fP ()"
+.br
+.RI "Default constructor\&. "
+.ti -1c
+.RI "\fBMlRotation\fP (const \fBMlRotation\fP &rot)"
+.br
+.RI "Copy constructor\&. "
+.ti -1c
+.RI "\fBMlRotation\fP (const \fBMlScalar\fP v[4])"
+.br
+.RI "A constructor given a quaternion as an array of 4 components\&. "
+.ti -1c
+.RI "\fBMlRotation\fP (\fBMlScalar\fP q0, \fBMlScalar\fP q1, \fBMlScalar\fP q2, \fBMlScalar\fP q3)"
+.br
+.RI "A constructor given 4 individual components of a quaternion\&. "
+.ti -1c
+.RI "\fBMlRotation\fP (const \fBMlTransform\fP &m)"
+.br
+.RI "A constructor given a rotation matrix\&. "
+.ti -1c
+.RI "\fBMlRotation\fP (const \fBMlVector3\fP &axis, \fBMlScalar\fP radians)"
+.br
+.RI "A constructor given 3D rotation axis vector and angle in radians\&. "
+.ti -1c
+.RI "\fBMlRotation\fP (const \fBMlVector3\fP &rotateFrom, const \fBMlVector3\fP &rotateTo)"
+.br
+.RI "A constructor for rotation that rotates one direction vector to another\&. "
+.ti -1c
+.RI "const \fBMlScalar\fP * \fBgetValue\fP () const"
+.br
+.RI "Get the value of rotation as a quaternion\&. "
+.ti -1c
+.RI "void \fBgetValue\fP (\fBMlScalar\fP &q0, \fBMlScalar\fP &q1, \fBMlScalar\fP &q2, \fBMlScalar\fP &q3) const"
+.br
+.RI "Get the value of rotation as the four components of a quaternion\&. "
+.ti -1c
+.RI "void \fBgetValue\fP (\fBMlVector3\fP &axis, \fBMlScalar\fP &radians) const"
+.br
+.RI "Get the value of the rotation as a 3D rotation axis vector and an angle\&. "
+.ti -1c
+.RI "void \fBgetValue\fP (\fBMlTransform\fP &matrix) const"
+.br
+.RI "Get the value of the rotation as a 4x3 rotation matrix\&. "
+.ti -1c
+.RI "\fBMlRotation\fP & \fBinvert\fP ()"
+.br
+.RI "Invert this rotation\&. "
+.ti -1c
+.RI "\fBMlRotation\fP \fBinverse\fP () const"
+.br
+.RI "Convenience method for inverting this rotation\&. "
+.ti -1c
+.RI "\fBMlRotation\fP & \fBsetValue\fP (const \fBMlScalar\fP q[4])"
+.br
+.RI "Set the value of the rotation\&. "
+.ti -1c
+.RI "\fBMlRotation\fP & \fBsetValue\fP (\fBMlScalar\fP q0, \fBMlScalar\fP q1, \fBMlScalar\fP q2, \fBMlScalar\fP q3)"
+.br
+.RI "Set the value of the rotation\&. "
+.ti -1c
+.RI "\fBMlRotation\fP & \fBsetValue\fP (const \fBMlTransform\fP &m)"
+.br
+.RI "Set the value of the rotation\&. "
+.ti -1c
+.RI "\fBMlRotation\fP & \fBsetValue\fP (const \fBMlVector3\fP &axis, \fBMlScalar\fP radians)"
+.br
+.RI "Set the value of the rotation\&. "
+.ti -1c
+.RI "\fBMlRotation\fP & \fBsetValue\fP (const \fBMlVector3\fP &rotateFrom, const \fBMlVector3\fP &rotateTo)"
+.br
+.RI "Set the value of the rotation\&. "
+.ti -1c
+.RI "\fBMlRotation\fP & \fBoperator=\fP (const \fBMlRotation\fP &r)"
+.br
+.RI "Assignment operator\&. "
+.ti -1c
+.RI "\fBMlScalar\fP & \fBoperator[]\fP (int i)"
+.br
+.RI "Accesses indexed component of quaternion\&. "
+.ti -1c
+.RI "const \fBMlScalar\fP & \fBoperator[]\fP (int i) const"
+.br
+.RI "Accesses indexed component of quaternion\&. "
+.ti -1c
+.RI "\fBMlRotation\fP & \fBoperator*=\fP (const \fBMlRotation\fP &q)"
+.br
+.RI "Multiplication operator\&. "
+.ti -1c
+.RI "int \fBequals\fP (const \fBMlRotation\fP &r, \fBMlScalar\fP tolerance) const"
+.br
+.RI "Equality comparison within given tolerance\&. "
+.ti -1c
+.RI "void \fBmultVec\fP (const \fBMlVector3\fP &src, \fBMlVector3\fP &dst) const"
+.br
+.RI "Multiply a vector by this rotation\&. "
+.ti -1c
+.RI "void \fBscaleAngle\fP (\fBMlScalar\fP scaleFactor)"
+.br
+.RI "Scale the angle of rotation\&. "
+.in -1c
+.SS "Static Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "static \fBMlRotation\fP \fBslerp\fP (const \fBMlRotation\fP &rot0, const \fBMlRotation\fP &rot1, \fBMlScalar\fP t)"
+.br
+.RI "Perform a spherical linear interpolation between two rotation matrices\&. "
+.ti -1c
+.RI "static \fBMlRotation\fP \fBidentity\fP ()"
+.br
+.RI "Get the identity of a rotation matrix\&. "
+.in -1c
+.SS "Friends"
+
+.in +1c
+.ti -1c
+.RI "int \fBoperator==\fP (const \fBMlRotation\fP &q1, const \fBMlRotation\fP &q2)"
+.br
+.RI "Equality comparison operator\&. "
+.ti -1c
+.RI "int \fBoperator!=\fP (const \fBMlRotation\fP &q1, const \fBMlRotation\fP &q2)"
+.br
+.RI "Inequality comparison operator\&. "
+.ti -1c
+.RI "\fBMlRotation\fP \fBoperator*\fP (const \fBMlRotation\fP &q1, const \fBMlRotation\fP &q2)"
+.br
+.RI "Multiplication operator\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+Specifies a rotation, used to define the orientation of a 3D object\&. 
+
+The \fB\fBMlRotation\fP\fP class implements a quaternion\&. 
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "MlRotation::MlRotation ()\fR [inline]\fP"
+
+.PP
+Default constructor\&. 
+.SS "MlRotation::MlRotation (const \fBMlRotation\fP & rot)"
+
+.PP
+Copy constructor\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIrot\fP The other rotation to copy from\&. 
+.RE
+.PP
+
+.SS "MlRotation::MlRotation (const \fBMlScalar\fP v[4])\fR [inline]\fP"
+
+.PP
+A constructor given a quaternion as an array of 4 components\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIv\fP An array of four \fBMlScalar\fPs representing a quaternion\&. 
+.RE
+.PP
+
+.SS "MlRotation::MlRotation (\fBMlScalar\fP q0, \fBMlScalar\fP q1, \fBMlScalar\fP q2, \fBMlScalar\fP q3)\fR [inline]\fP"
+
+.PP
+A constructor given 4 individual components of a quaternion\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIq0\fP The first element of the quaternion\&. 
+.br
+\fIq1\fP The second element of the quaternion\&. 
+.br
+\fIq2\fP The third element of the quaternion\&. 
+.br
+\fIq3\fP The fourth element of the quaternion\&. 
+.RE
+.PP
+
+.SS "MlRotation::MlRotation (const \fBMlTransform\fP & m)\fR [inline]\fP"
+
+.PP
+A constructor given a rotation matrix\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIm\fP A reference to a transformation matrix\&. 
+.RE
+.PP
+
+.SS "MlRotation::MlRotation (const \fBMlVector3\fP & axis, \fBMlScalar\fP radians)\fR [inline]\fP"
+
+.PP
+A constructor given 3D rotation axis vector and angle in radians\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIaxis\fP A reference to the 3D rotation axis\&. 
+.br
+\fIradians\fP The angle in radians\&. 
+.RE
+.PP
+
+.SS "MlRotation::MlRotation (const \fBMlVector3\fP & rotateFrom, const \fBMlVector3\fP & rotateTo)\fR [inline]\fP"
+
+.PP
+A constructor for rotation that rotates one direction vector to another\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIrotateFrom\fP The vector to rotate from\&. 
+.br
+\fIrotateTo\fP The vector to rotate to\&. 
+.RE
+.PP
+
+.SH "Member Function Documentation"
+.PP 
+.SS "int MlRotation::equals (const \fBMlRotation\fP & r, \fBMlScalar\fP tolerance) const"
+
+.PP
+Equality comparison within given tolerance\&. The tolerance is determined by the square of the length of the maximum distance between the two quaternion vectors\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIr\fP The other rotation matrix to compare\&. 
+.br
+\fItolerance\fP The value to determine equivalance\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+If this rotation is equal to the specified rotation, r, then 1 will be returned\&. Otherwise 0 will be returned if the rotations are not equal\&. 
+.RE
+.PP
+
+.SS "const \fBMlScalar\fP * MlRotation::getValue () const\fR [inline]\fP"
+
+.PP
+Get the value of rotation as a quaternion\&. Returns a pointer to array of 4 components defining the quaternion (questionalble API, should probably be deprecated)\&.
+.PP
+\fBReturns\fP
+.RS 4
+A pointer to a \fBMlScalar\fP array is returned\&. The array will contain the 4 components of the quaternion\&. 
+.RE
+.PP
+
+.SS "void MlRotation::getValue (\fBMlScalar\fP & q0, \fBMlScalar\fP & q1, \fBMlScalar\fP & q2, \fBMlScalar\fP & q3) const"
+
+.PP
+Get the value of rotation as the four components of a quaternion\&. Returns 4 individual components of rotation quaternion\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIq0\fP This is an output parameter containing the first element of the quaternion\&. 
+.br
+\fIq1\fP This is an output parameter containing the second element of the quaternion\&. 
+.br
+\fIq2\fP This is an output parameter containing the third element of the quaternion\&. 
+.br
+\fIq3\fP This is an output parameter containing the fourth element of the quaternion\&. 
+.RE
+.PP
+
+.SS "void MlRotation::getValue (\fBMlTransform\fP & matrix) const"
+
+.PP
+Get the value of the rotation as a 4x3 rotation matrix\&. Returns corresponding 4x3 rotation matrix\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fImatrix\fP A reference to the transformation matrix that will be returned\&. 
+.RE
+.PP
+
+.SS "void MlRotation::getValue (\fBMlVector3\fP & axis, \fBMlScalar\fP & radians) const"
+
+.PP
+Get the value of the rotation as a 3D rotation axis vector and an angle\&. Returns corresponding 3D rotation axis vector and angle in radians\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIaxis\fP A reference to the 3D rotation axis\&. 
+.br
+\fIradians\fP The angle in radians\&. 
+.RE
+.PP
+
+.SS "static \fBMlRotation\fP MlRotation::identity ()\fR [inline]\fP, \fR [static]\fP"
+
+.PP
+Get the identity of a rotation matrix\&. This is effectively a null rotation\&.
+.PP
+\fBReturns\fP
+.RS 4
+A \fB\fBMlRotation\fP\fP is returned where the elements of the quaternion are [0, 0, 0, 1]\&. 
+.RE
+.PP
+
+.SS "\fBMlRotation\fP MlRotation::inverse () const\fR [inline]\fP"
+
+.PP
+Convenience method for inverting this rotation\&. Returns the inverse of this rotation\&.
+.PP
+\fBReturns\fP
+.RS 4
+A reference to this \fB\fBMlRotation\fP\fP is returned\&. 
+.RE
+.PP
+
+.SS "\fBMlRotation\fP & MlRotation::invert ()"
+
+.PP
+Invert this rotation\&. Changes a rotation to be its inverse\&.
+.PP
+\fBReturns\fP
+.RS 4
+A reference to this \fB\fBMlRotation\fP\fP is returned\&. 
+.RE
+.PP
+
+.SS "void MlRotation::multVec (const \fBMlVector3\fP & src, \fBMlVector3\fP & dst) const"
+
+.PP
+Multiply a vector by this rotation\&. This method puts the given vector, \fIsrc\fP, through this rotation It essentially multiplies the given vector by the matrix of this rotation\&. The result is placed is the \fIdst\fP vector\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIsrc\fP The source vector to rotate\&. 
+.br
+\fIdst\fP The result of the rotated vector\&. 
+.RE
+.PP
+
+.SS "\fBMlRotation\fP & MlRotation::operator*= (const \fBMlRotation\fP & q)"
+
+.PP
+Multiplication operator\&. This operator multiplies this rotation by another rotation\&. The result is a product of the rotations\&.
+.PP
+\fBReturns\fP
+.RS 4
+The product of the rotations is returned as another rotation\&. 
+.RE
+.PP
+
+.SS "\fBMlRotation\fP & MlRotation::operator= (const \fBMlRotation\fP & r)"
+
+.PP
+Assignment operator\&. Sets the value of the rotation from another rotation\&. 
+.SS "\fBMlScalar\fP & MlRotation::operator[] (int i)\fR [inline]\fP"
+
+.PP
+Accesses indexed component of quaternion\&. This operator is used to get/set values in the Digitial Workprint read/write methods (questionalble API, should probably be deprecated)\&.
+.PP
+\fBReturns\fP
+.RS 4
+A scalar is returned\&. 
+.RE
+.PP
+
+.SS "const \fBMlScalar\fP & MlRotation::operator[] (int i) const\fR [inline]\fP"
+
+.PP
+Accesses indexed component of quaternion\&. This operator is used to get/set values in the Digitial Workprint read/write methods (questionalble API, should probably be deprecated)\&.
+.PP
+\fBReturns\fP
+.RS 4
+A scalar is returned\&. 
+.RE
+.PP
+
+.SS "void MlRotation::scaleAngle (\fBMlScalar\fP scaleFactor)"
+
+.PP
+Scale the angle of rotation\&. This method will multiply the angle of rotation by the specified amount, \fIscaleFactor\fP\&. It will keep the axis of the rotation the same\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIscaleFactor\fP The amount to scale the rotation by\&. 
+.RE
+.PP
+
+.SS "\fBMlRotation\fP & MlRotation::setValue (const \fBMlScalar\fP q[4])"
+
+.PP
+Set the value of the rotation\&. Sets value of rotation from array of 4 components of a quaternion\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIq\fP An array of \fBMlScalar\fPs containing the quaternion components\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A reference to this \fB\fBMlRotation\fP\fP is returned\&. 
+.RE
+.PP
+
+.SS "\fBMlRotation\fP & MlRotation::setValue (const \fBMlTransform\fP & m)"
+
+.PP
+Set the value of the rotation\&. Sets value of rotation from a rotation matrix\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIm\fP A reference to the transformation matrix to obtain the values from\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A reference to this \fB\fBMlRotation\fP\fP is returned\&. 
+.RE
+.PP
+
+.SS "\fBMlRotation\fP & MlRotation::setValue (const \fBMlVector3\fP & axis, \fBMlScalar\fP radians)"
+
+.PP
+Set the value of the rotation\&. Sets value of vector from 3D rotation axis vector and angle in radians\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIaxis\fP A reference to the 3D rotation axis\&. 
+.br
+\fIradians\fP The angle in radians\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A reference to this \fB\fBMlRotation\fP\fP is returned\&. 
+.RE
+.PP
+
+.SS "\fBMlRotation\fP & MlRotation::setValue (const \fBMlVector3\fP & rotateFrom, const \fBMlVector3\fP & rotateTo)"
+
+.PP
+Set the value of the rotation\&. Sets rotation to rotate one direction vector to another\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIrotateFrom\fP The vector to rotate from\&. 
+.br
+\fIrotateTo\fP The vector to rotate to\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A reference to this \fB\fBMlRotation\fP\fP is returned\&. 
+.RE
+.PP
+
+.SS "\fBMlRotation\fP & MlRotation::setValue (\fBMlScalar\fP q0, \fBMlScalar\fP q1, \fBMlScalar\fP q2, \fBMlScalar\fP q3)"
+
+.PP
+Set the value of the rotation\&. Sets value of rotation from 4 individual components of a quaternion\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIq0\fP The first element of the quaternion\&. 
+.br
+\fIq1\fP The second element of the quaternion\&. 
+.br
+\fIq2\fP The third element of the quaternion\&. 
+.br
+\fIq3\fP The fourth element of the quaternion\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A reference to this \fB\fBMlRotation\fP\fP is returned\&. 
+.RE
+.PP
+
+.SS "static \fBMlRotation\fP MlRotation::slerp (const \fBMlRotation\fP & rot0, const \fBMlRotation\fP & rot1, \fBMlScalar\fP t)\fR [static]\fP"
+
+.PP
+Perform a spherical linear interpolation between two rotation matrices\&. The algorithm for the spherical linear interpolation is: as \fIt\fP goes from 0 to 1, the returned value goes from \fIrot0\fP to \fIrot1\fP\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIrot0\fP The lower bound of the interpolation\&. 
+.br
+\fIrot1\fP The upper bound of the interpolation\&. 
+.br
+\fIt\fP The control for the interpolation\&. It must be a value from 0 to 1\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+The interpolated rotation is returned\&. 
+.RE
+.PP
+
+.SH "Friends And Related Symbol Documentation"
+.PP 
+.SS "int operator!= (const \fBMlRotation\fP & q1, const \fBMlRotation\fP & q2)\fR [friend]\fP"
+
+.PP
+Inequality comparison operator\&. This operator is used to determine whether two rotations are not equal\&.
+.PP
+\fBReturns\fP
+.RS 4
+If the rotations are not equal, then 1 will be returned\&. Oterwise 0 will be returned if the rotations are equal\&. 
+.RE
+.PP
+
+.SS "\fBMlRotation\fP operator* (const \fBMlRotation\fP & q1, const \fBMlRotation\fP & q2)\fR [friend]\fP"
+
+.PP
+Multiplication operator\&. This operator is used to produce the multiplication of two rotations\&. The result is the product of the rotations\&.
+.PP
+\fBReturns\fP
+.RS 4
+The product of the rotations is returned as another rotation\&. 
+.RE
+.PP
+
+.SS "int operator== (const \fBMlRotation\fP & q1, const \fBMlRotation\fP & q2)\fR [friend]\fP"
+
+.PP
+Equality comparison operator\&. This operator is used to determine whether two rotations are equal\&.
+.PP
+\fBReturns\fP
+.RS 4
+If the rotations are equal, then 1 will be returned\&. Otherwise 0 will be returned if the rotations are not equal\&. 
+.RE
+.PP
+
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-math from the source code\&.

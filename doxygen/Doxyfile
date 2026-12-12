@@ -1,0 +1,56 @@
+# Doxygen configuration of the mle-core-math API pages. Run generate.sh, which
+# sets MLMATH_SRC (the math directory of a checkout of the sources) and runs
+# doxygen from the root of the gh-pages branch.
+
+PROJECT_NAME           = "mle-core-math"
+PROJECT_BRIEF          = "Magic Lantern Math Library API"
+PROJECT_NUMBER         = 1.0.0
+
+# The headers that are installed.
+INPUT                  = doxygen/overview.md \
+                         $(MLMATH_SRC)/common/include/math/3dmath.h \
+                         $(MLMATH_SRC)/common/include/math/angle.h \
+                         $(MLMATH_SRC)/common/include/math/asine.h \
+                         $(MLMATH_SRC)/common/include/math/atan.h \
+                         $(MLMATH_SRC)/common/include/math/mlmath.h \
+                         $(MLMATH_SRC)/common/include/math/recip.h \
+                         $(MLMATH_SRC)/common/include/math/rotation.h \
+                         $(MLMATH_SRC)/common/include/math/scalar.h \
+                         $(MLMATH_SRC)/common/include/math/sine.h \
+                         $(MLMATH_SRC)/common/include/math/sqrt.h \
+                         $(MLMATH_SRC)/common/include/math/transfrm.h \
+                         $(MLMATH_SRC)/common/include/math/trig.h \
+                         $(MLMATH_SRC)/common/include/math/vector.h
+STRIP_FROM_PATH        = . \
+                         $(MLMATH_SRC)/common/include
+USE_MDFILE_AS_MAINPAGE = doxygen/overview.md
+
+# Document everything that the headers declare, whether it has a comment or not.
+EXTRACT_ALL            = YES
+JAVADOC_AUTOBRIEF      = YES
+
+ENABLE_PREPROCESSING   = YES
+MACRO_EXPANSION        = YES
+EXPAND_ONLY_PREDEF     = YES
+# The floating point build, which is what the Linux library is built as.
+PREDEFINED             = __linux__ \
+                         __cplusplus \
+                         ML_FIXED_POINT=0 \
+                         ML_MATH_DEBUG=0 \
+                         MLMATH_API=
+
+OUTPUT_DIRECTORY       = .
+GENERATE_HTML          = YES
+HTML_OUTPUT            = .
+GENERATE_TREEVIEW      = YES
+SEARCHENGINE           = YES
+
+GENERATE_MAN           = YES
+MAN_OUTPUT             = man
+MAN_EXTENSION          = .3
+# A page for each function and member, such as "man mlAtan2".
+MAN_LINKS              = YES
+
+GENERATE_LATEX         = NO
+HAVE_DOT               = NO
+QUIET                  = YES

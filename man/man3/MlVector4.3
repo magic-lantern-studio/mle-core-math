@@ -1,0 +1,511 @@
+.TH "MlVector4" 3 "Version 1.0.0" "mle-core-math" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MlVector4 \- A vector of four elements\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <vector\&.h>\fP
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMlVector4\fP ()"
+.br
+.RI "Default constructor\&. "
+.ti -1c
+.RI "\fBMlVector4\fP (const \fBMlScalar\fP v[4])"
+.br
+.RI "A constructor given an array of 4 components\&. "
+.ti -1c
+.RI "\fBMlVector4\fP (\fBMlScalar\fP x, \fBMlScalar\fP y, \fBMlScalar\fP z, \fBMlScalar\fP w)"
+.br
+.RI "A constructor given 4 individual components\&. "
+.ti -1c
+.RI "int \fBisZero\fP (void) const"
+.br
+.RI "Check whether the vector contains all zeros\&. "
+.ti -1c
+.RI "\fBMlScalar\fP \fBdot\fP (const \fBMlVector4\fP &v) const"
+.br
+.RI "Compute the dot product of this vector with another\&. "
+.ti -1c
+.RI "void \fBgetReal\fP (\fBMlVector3\fP &v) const"
+.br
+.RI "Get the real elements of the vector\&. "
+.ti -1c
+.RI "const \fBMlScalar\fP * \fBgetValue\fP () const"
+.br
+.RI "Get the value of the vector as an array\&. "
+.ti -1c
+.RI "void \fBgetValue\fP (\fBMlScalar\fP &x, \fBMlScalar\fP &y, \fBMlScalar\fP &z, \fBMlScalar\fP &w) const"
+.br
+.RI "Get the value of the vector as four \fBMlScalar\fP components\&. "
+.ti -1c
+.RI "\fBMlScalar\fP \fBlength\fP () const"
+.br
+.RI "Get the geometric length of the vector\&. "
+.ti -1c
+.RI "void \fBnegate\fP ()"
+.br
+.RI "Negate each component of the vector in place\&. "
+.ti -1c
+.RI "\fBMlScalar\fP \fBnormalize\fP ()"
+.br
+.RI "Normalize the vector\&. "
+.ti -1c
+.RI "\fBMlVector4\fP & \fBsetValue\fP (const \fBMlScalar\fP v[4])"
+.br
+.RI "Set the value of the vector\&. "
+.ti -1c
+.RI "\fBMlVector4\fP & \fBsetValue\fP (\fBMlScalar\fP x, \fBMlScalar\fP y, \fBMlScalar\fP z, \fBMlScalar\fP w)"
+.br
+.RI "Set the value of the vector\&. "
+.ti -1c
+.RI "void \fBgetScale\fP (\fBMlScalar\fP &scale, \fBMlScalar\fP &recipScale) const"
+.br
+.RI "Finds the scale factor to put max value between 1 and TBD\&. "
+.ti -1c
+.RI "\fBMlScalar\fP & \fBoperator[]\fP (int i)"
+.br
+.RI "Accesses indexed component of vector\&. "
+.ti -1c
+.RI "const \fBMlScalar\fP & \fBoperator[]\fP (int i) const"
+.br
+.RI "Accesses indexed component of vector\&. "
+.ti -1c
+.RI "\fBMlVector4\fP & \fBoperator*=\fP (\fBMlScalar\fP d)"
+.br
+.RI "Multiplication operator\&. "
+.ti -1c
+.RI "\fBMlVector4\fP & \fBoperator/=\fP (\fBMlScalar\fP d)"
+.br
+.RI "Division operator\&. "
+.ti -1c
+.RI "\fBMlVector4\fP & \fBoperator+=\fP (const \fBMlVector4\fP &u)"
+.br
+.RI "Addition operator\&. "
+.ti -1c
+.RI "\fBMlVector4\fP & \fBoperator\-=\fP (const \fBMlVector4\fP &u)"
+.br
+.RI "Subtraction operator\&. "
+.ti -1c
+.RI "\fBMlVector4\fP \fBoperator\-\fP () const"
+.br
+.RI "Unary negation operator\&. "
+.ti -1c
+.RI "int \fBequals\fP (const \fBMlVector4\fP v, \fBMlScalar\fP tolerance) const"
+.br
+.RI "Equality comparison within given tolerance\&. "
+.in -1c
+.SS "Static Public Attributes"
+
+.in +1c
+.ti -1c
+.RI "static const \fBMlVector4\fP \fBzero\fP"
+.br
+.RI "Obtain a vector whose elements are zero\&. "
+.in -1c
+.SS "Protected Attributes"
+
+.in +1c
+.ti -1c
+.RI "\fBMlScalar\fP \fBvec\fP [4]"
+.br
+.RI "Storage for vector components\&. "
+.in -1c
+.SS "Friends"
+
+.in +1c
+.ti -1c
+.RI "\fBMlVector4\fP \fBoperator*\fP (const \fBMlVector4\fP &v, \fBMlScalar\fP d)"
+.br
+.RI "Binary scalar multiplication operator\&. "
+.ti -1c
+.RI "\fBMlVector4\fP \fBoperator*\fP (\fBMlScalar\fP d, const \fBMlVector4\fP &v)"
+.br
+.RI "Binary scalar multiplication operator\&. "
+.ti -1c
+.RI "\fBMlVector4\fP \fBoperator/\fP (const \fBMlVector4\fP &v, \fBMlScalar\fP d)"
+.br
+.RI "Binary scalar division operator\&. "
+.ti -1c
+.RI "\fBMlVector4\fP \fBoperator+\fP (const \fBMlVector4\fP &v1, const \fBMlVector4\fP &v2)"
+.br
+.RI "Binary vector addition operator\&. "
+.ti -1c
+.RI "\fBMlVector4\fP \fBoperator\-\fP (const \fBMlVector4\fP &v1, const \fBMlVector4\fP &v2)"
+.br
+.RI "Binary vector subtraction operator\&. "
+.ti -1c
+.RI "int \fBoperator==\fP (const \fBMlVector4\fP &v1, const \fBMlVector4\fP &v2)"
+.br
+.RI "Equality comparison operator\&. "
+.ti -1c
+.RI "int \fBoperator!=\fP (const \fBMlVector4\fP &v1, const \fBMlVector4\fP &v2)"
+.br
+.RI "Inequality comparison operator\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+A vector of four elements\&. 
+
+\fB\fBMlVector4\fP\fP is a 4D vector used to represent points or directions\&. Each component of the vector is an \fBMlScalar\fP\&. 
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "MlVector4::MlVector4 ()\fR [inline]\fP"
+
+.PP
+Default constructor\&. 
+.SS "MlVector4::MlVector4 (const \fBMlScalar\fP v[4])\fR [inline]\fP"
+
+.PP
+A constructor given an array of 4 components\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIv\fP An array of four \fBMlScalar\fPs representing the x, y, z, and w components of the vector to construct\&. 
+.RE
+.PP
+
+.SS "MlVector4::MlVector4 (\fBMlScalar\fP x, \fBMlScalar\fP y, \fBMlScalar\fP z, \fBMlScalar\fP w)\fR [inline]\fP"
+
+.PP
+A constructor given 4 individual components\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIx\fP The first element of the vector\&. 
+.br
+\fIy\fP The second element of the vector\&. 
+.br
+\fIz\fP The third element of the vector\&. 
+.br
+\fIw\fP The fourth element of the vector\&. 
+.RE
+.PP
+
+.SH "Member Function Documentation"
+.PP 
+.SS "\fBMlScalar\fP MlVector4::dot (const \fBMlVector4\fP & v) const"
+
+.PP
+Compute the dot product of this vector with another\&. 
+.PP
+\fBReturns\fP
+.RS 4
+The dot (inner) product of this vector and another vector is returned\&. 
+.RE
+.PP
+
+.SS "int MlVector4::equals (const \fBMlVector4\fP v, \fBMlScalar\fP tolerance) const"
+
+.PP
+Equality comparison within given tolerance\&. The tolerance is determined by the square of the length of the maximum distance between the two vectors\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIv\fP The other vector to compare\&. 
+.br
+\fItolerance\fP The value to determine equivalance\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+If this vector is equal to the specified vector, v, then 1 will be returned\&. Otherwise 0 will be returned if the vectors are not equal\&. 
+.RE
+.PP
+
+.SS "void MlVector4::getReal (\fBMlVector3\fP & v) const"
+
+.PP
+Get the real elements of the vector\&. Returns the real portion of the vector by dividing by the fourth element\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIv\fP The output parameter containing the real elements of this vector\&. 
+.RE
+.PP
+
+.SS "void MlVector4::getScale (\fBMlScalar\fP & scale, \fBMlScalar\fP & recipScale) const"
+
+.PP
+Finds the scale factor to put max value between 1 and TBD\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIscale\fP The output parameter containing the found scale\&. 
+.br
+\fIrecipScale\fP The output parameter containing the reciprocal of the found scale\&. 
+.RE
+.PP
+
+.SS "const \fBMlScalar\fP * MlVector4::getValue () const\fR [inline]\fP"
+
+.PP
+Get the value of the vector as an array\&. 
+.PP
+\fBReturns\fP
+.RS 4
+A pointer to an array of 4 components is returned\&. 
+.RE
+.PP
+
+.SS "void MlVector4::getValue (\fBMlScalar\fP & x, \fBMlScalar\fP & y, \fBMlScalar\fP & z, \fBMlScalar\fP & w) const"
+
+.PP
+Get the value of the vector as four \fBMlScalar\fP components\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIx\fP The output parameter for the first component\&. 
+.br
+\fIy\fP The output parameter for the second component\&. 
+.br
+\fIz\fP The output parameter for the third component\&. 
+.br
+\fIw\fP The output parameter for the fourth component\&. 
+.RE
+.PP
+
+.SS "int MlVector4::isZero (void) const"
+
+.PP
+Check whether the vector contains all zeros\&. 
+.PP
+\fBReturns\fP
+.RS 4
+Returns true, 1, if all elements are zero\&. Otherwise false, 0, is returned\&. 
+.RE
+.PP
+
+.SS "\fBMlScalar\fP MlVector4::length () const"
+
+.PP
+Get the geometric length of the vector\&. 
+.PP
+\fBReturns\fP
+.RS 4
+A Magic Lantern scalar is returned\&. 
+.RE
+.PP
+
+.SS "void MlVector4::negate ()"
+
+.PP
+Negate each component of the vector in place\&. 
+.SS "\fBMlScalar\fP MlVector4::normalize ()"
+
+.PP
+Normalize the vector\&. Changes the vector to be unit length, returns original length\&.
+.PP
+\fBReturns\fP
+.RS 4
+The original length is returned as a Magic Lantern scalar\&. 
+.RE
+.PP
+
+.SS "\fBMlVector4\fP & MlVector4::operator*= (\fBMlScalar\fP d)"
+
+.PP
+Multiplication operator\&. This operator performs a component-wise scalar multiplication operation\&.
+.PP
+\fBReturns\fP
+.RS 4
+The result of the multiplication is returned as another vector\&. 
+.RE
+.PP
+
+.SS "\fBMlVector4\fP & MlVector4::operator+= (const \fBMlVector4\fP & u)"
+
+.PP
+Addition operator\&. This opertaor performs a component-wise vector addition operation\&.
+.PP
+\fBReturns\fP
+.RS 4
+The result of the addition is returned as another vector\&. 
+.RE
+.PP
+
+.SS "\fBMlVector4\fP MlVector4::operator\- () const"
+
+.PP
+Unary negation operator\&. This operator performs a nondestructive unary negation operation\&.
+.PP
+\fBReturns\fP
+.RS 4
+The result of the negation is returned as another vector\&. 
+.RE
+.PP
+
+.SS "\fBMlVector4\fP & MlVector4::operator\-= (const \fBMlVector4\fP & u)"
+
+.PP
+Subtraction operator\&. This operator performs a component-wise vector subtraction operation\&.
+.PP
+\fBReturns\fP
+.RS 4
+The result of the subtraction is returned as another vector\&. 
+.RE
+.PP
+
+.SS "\fBMlVector4\fP & MlVector4::operator/= (\fBMlScalar\fP d)\fR [inline]\fP"
+
+.PP
+Division operator\&. This operator performs a component-wise scalar division operation\&.
+.PP
+\fBReturns\fP
+.RS 4
+The result of the division is returned as another vector\&. 
+.RE
+.PP
+
+.SS "\fBMlScalar\fP & MlVector4::operator[] (int i)\fR [inline]\fP"
+
+.PP
+Accesses indexed component of vector\&. 
+.SS "const \fBMlScalar\fP & MlVector4::operator[] (int i) const\fR [inline]\fP"
+
+.PP
+Accesses indexed component of vector\&. 
+.SS "\fBMlVector4\fP & MlVector4::setValue (const \fBMlScalar\fP v[4])"
+
+.PP
+Set the value of the vector\&. Sets the value of the vector from an array of 4 components\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIv\fP An array of four \fBMlScalar\fPs representing the x, y, z and w components of the vector\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A reference to this vector is returned\&. 
+.RE
+.PP
+
+.SS "\fBMlVector4\fP & MlVector4::setValue (\fBMlScalar\fP x, \fBMlScalar\fP y, \fBMlScalar\fP z, \fBMlScalar\fP w)"
+
+.PP
+Set the value of the vector\&. Sets the value of the vector from 4 individual components
+.PP
+\fBParameters\fP
+.RS 4
+\fIx\fP The first element of the vector\&. 
+.br
+\fIy\fP The second element of the vector\&. 
+.br
+\fIz\fP The third element of the vector\&. 
+.br
+\fIw\fP The fourth element of the vector\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A reference to this vector is returned\&. 
+.RE
+.PP
+
+.SH "Friends And Related Symbol Documentation"
+.PP 
+.SS "int operator!= (const \fBMlVector4\fP & v1, const \fBMlVector4\fP & v2)\fR [friend]\fP"
+
+.PP
+Inequality comparison operator\&. This operator is used to determine whether two vectors are not equal\&.
+.PP
+\fBReturns\fP
+.RS 4
+If the vectors are not equal, then 1 will be returned\&. Oterwise 0 will be returned if the vectors are equal\&. 
+.RE
+.PP
+
+.SS "\fBMlVector4\fP operator* (const \fBMlVector4\fP & v, \fBMlScalar\fP d)\fR [friend]\fP"
+
+.PP
+Binary scalar multiplication operator\&. This operator performs a component-wise binary scalar multiplication operation\&.
+.PP
+\fBReturns\fP
+.RS 4
+The result of the multiplication is returned as another vector\&. 
+.RE
+.PP
+
+.SS "\fBMlVector4\fP operator* (\fBMlScalar\fP d, const \fBMlVector4\fP & v)\fR [friend]\fP"
+
+.PP
+Binary scalar multiplication operator\&. This operator performs a component-wise binary scalar multiplication operation\&.
+.PP
+\fBReturns\fP
+.RS 4
+The result of the multiplication is returned as another vector\&. 
+.RE
+.PP
+
+.SS "\fBMlVector4\fP operator+ (const \fBMlVector4\fP & v1, const \fBMlVector4\fP & v2)\fR [friend]\fP"
+
+.PP
+Binary vector addition operator\&. This operator performs a component-wise binary vector addition operation\&.
+.PP
+\fBReturns\fP
+.RS 4
+The result of the addition is returned as another vector\&. 
+.RE
+.PP
+
+.SS "\fBMlVector4\fP operator\- (const \fBMlVector4\fP & v1, const \fBMlVector4\fP & v2)\fR [friend]\fP"
+
+.PP
+Binary vector subtraction operator\&. This operator performs a component-wise binary vector subtraction operation\&.
+.PP
+\fBReturns\fP
+.RS 4
+The result of the subtraction is returned as another vector\&. 
+.RE
+.PP
+
+.SS "\fBMlVector4\fP operator/ (const \fBMlVector4\fP & v, \fBMlScalar\fP d)\fR [friend]\fP"
+
+.PP
+Binary scalar division operator\&. This operator performs a component-wise binary scalar division operation\&.
+.PP
+\fBReturns\fP
+.RS 4
+The result of the division is returned as another vector\&. 
+.RE
+.PP
+
+.SS "int operator== (const \fBMlVector4\fP & v1, const \fBMlVector4\fP & v2)\fR [friend]\fP"
+
+.PP
+Equality comparison operator\&. This operator is used to determine whether two vectors are equal\&.
+.PP
+\fBReturns\fP
+.RS 4
+If the vectors are equal, then 1 will be returned\&. Otherwise 0 will be returned if the vectors are not equal\&. 
+.RE
+.PP
+
+.SH "Member Data Documentation"
+.PP 
+.SS "\fBMlScalar\fP MlVector4::vec[4]\fR [protected]\fP"
+
+.PP
+Storage for vector components\&. 
+.SS "const \fBMlVector4\fP MlVector4::zero\fR [static]\fP"
+
+.PP
+Obtain a vector whose elements are zero\&. 
+.PP
+\fBReturns\fP
+.RS 4
+A vector is returned\&. 
+.RE
+.PP
+
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-math from the source code\&.

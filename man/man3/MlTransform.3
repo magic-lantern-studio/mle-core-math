@@ -1,0 +1,909 @@
+.TH "MlTransform" 3 "Version 1.0.0" "mle-core-math" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MlTransform \- Specifies a transform, used to define a transformatin of a 3D object\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <transfrm\&.h>\fP
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMlTransform\fP ()"
+.br
+.RI "Default constructor\&. "
+.ti -1c
+.RI "\fBMlTransform\fP (const \fBMlTransform\fP &trans)"
+.br
+.RI "Copy constructor\&. "
+.ti -1c
+.RI "\fBMlTransform\fP (\fBMlScalar\fP a11, \fBMlScalar\fP a12, \fBMlScalar\fP a13, \fBMlScalar\fP a21, \fBMlScalar\fP a22, \fBMlScalar\fP a23, \fBMlScalar\fP a31, \fBMlScalar\fP a32, \fBMlScalar\fP a33, \fBMlScalar\fP a41, \fBMlScalar\fP a42, \fBMlScalar\fP a43)"
+.br
+.RI "A constructor given all 12 elements in row-major order\&. "
+.ti -1c
+.RI "\fBMlTransform\fP (const \fBMlTrans\fP &m)"
+.br
+.RI "A constructor from a 4x3 array of elements\&. "
+.ti -1c
+.RI "\fBMlTransform\fP (\fBMlScalar\fP m[4][3])"
+.br
+.RI "A constructor from a 4x3 array of elements\&. "
+.ti -1c
+.RI "\fBMlTransform\fP (\fBMlScalar\fP m[4][4])"
+.br
+.RI "A constructor from a 4x4 array of elements\&. "
+.ti -1c
+.RI "void \fBsetValue\fP (const \fBMlTrans\fP &m)"
+.br
+.RI "Set the value from a 4x3 array of elements\&. "
+.ti -1c
+.RI "void \fBmakeIdentity\fP ()"
+.br
+.RI "Sets this matrix to be identity\&. "
+.ti -1c
+.RI "int \fBisIdentity\fP () const"
+.br
+.RI "Determine whether this matrix is an identity matrix\&. "
+.ti -1c
+.RI "int \fBisZero\fP () const"
+.br
+.RI "Determine whether this matrix is all zeros\&. "
+.ti -1c
+.RI "void \fBgetValue\fP (\fBMlTrans\fP &m) const"
+.br
+.RI "Get the value of the transform\&. "
+.ti -1c
+.RI "const \fBMlTrans\fP & \fBgetValue\fP () const"
+.br
+.RI "Get the value of the transform\&. "
+.ti -1c
+.RI "\fBMlScalar\fP \fBdet3\fP (int r1, int r2, int r3) const"
+.br
+.RI "Calculate the determinant of the matrix\&. "
+.ti -1c
+.RI "\fBMlScalar\fP \fBdet\fP () const"
+.br
+.RI "Calculate the determinant of the matrix\&. "
+.ti -1c
+.RI "int \fBfactor\fP (\fBMlTransform\fP &r, \fBMlVector3\fP &s, \fBMlTransform\fP &u, \fBMlVector3\fP &t, \fBMlTransform\fP &proj) const"
+.br
+.RI "Deconstruct this transform matrix\&. "
+.ti -1c
+.RI "\fBMlTransform\fP \fBinverse\fP () const"
+.br
+.RI "Calculate the inverse of the matrix\&. "
+.ti -1c
+.RI "\fBMlTransform\fP \fBtranspose\fP () const"
+.br
+.RI "Compute the tranpose of the matrix\&. "
+.ti -1c
+.RI "\fBMlTransform\fP & \fBmultRight\fP (const \fBMlTransform\fP &m)"
+.br
+.RI "Multiply this matrix by m\&. "
+.ti -1c
+.RI "\fBMlTransform\fP & \fBmultLeft\fP (const \fBMlTransform\fP &m)"
+.br
+.RI "Multiply this matrix by m\&. "
+.ti -1c
+.RI "void \fBmultMatrixVec\fP (const \fBMlVector3\fP &src, \fBMlVector3\fP &dst) const"
+.br
+.RI "Multiply this matrix by a vector\&. "
+.ti -1c
+.RI "void \fBmultVecMatrix\fP (const \fBMlVector3\fP &src, \fBMlVector3\fP &dst) const"
+.br
+.RI "Multiply a vector by this matrix\&. "
+.ti -1c
+.RI "void \fBmultDirMatrix\fP (const \fBMlVector3\fP &src, \fBMlVector3\fP &dst) const"
+.br
+.RI "Multiply a vector by this matrix\&. "
+.ti -1c
+.RI "\fBoperator MlScalar *\fP ()"
+.br
+.RI "Cast operator: returns pointer to storage of first element\&. "
+.ti -1c
+.RI "\fBoperator MlTrans &\fP ()"
+.br
+.RI "Cast operator: returns reference to 4x3 array\&. "
+.ti -1c
+.RI "\fBMlVector3\fP & \fBoperator[]\fP (int i)"
+.br
+.RI "Index operator\&. "
+.ti -1c
+.RI "const \fBMlVector3\fP & \fBoperator[]\fP (int i) const"
+.br
+.RI "Index operator for const versions\&. "
+.ti -1c
+.RI "\fBMlTransform\fP & \fBoperator=\fP (const \fBMlTrans\fP &m)"
+.br
+.RI "Assignment operator\&. "
+.ti -1c
+.RI "\fBMlTransform\fP & \fBoperator=\fP (const \fBMlTransform\fP &m)"
+.br
+.RI "Assignment operator\&. "
+.ti -1c
+.RI "\fBMlTransform\fP & \fBoperator=\fP (\fBMlTrans\fP &m)"
+.br
+.ti -1c
+.RI "\fBMlTransform\fP & \fBoperator=\fP (const \fBMlRotation\fP &q)"
+.br
+.RI "Assignment operator\&. "
+.ti -1c
+.RI "\fBMlTransform\fP & \fBoperator*=\fP (const \fBMlTransform\fP &m)"
+.br
+.RI "Multiplication operator\&. "
+.ti -1c
+.RI "int \fBequals\fP (const \fBMlTransform\fP &m, \fBMlScalar\fP tolerance) const"
+.br
+.RI "Equality comparison within given tolerance\&. "
+.ti -1c
+.RI "void \fBsetTransform\fP (const \fBMlVector3\fP translation, const \fBMlVector3\fP rotation, const \fBMlVector3\fP scale)"
+.br
+.RI "Set the value of this transform\&. "
+.ti -1c
+.RI "void \fBsetTransform\fP (const \fBMlVector3\fP translation, const \fBMlVector3\fP rotation, const \fBMlVector3\fP nonuniformScale, \fBMlScalar\fP scale)"
+.br
+.RI "Set the value of this transform\&. "
+.ti -1c
+.RI "void \fBsetTransform\fP (const \fBMlVector3\fP &translation, const \fBMlRotation\fP &rotation, const \fBMlVector3\fP &scaleFactor, const \fBMlRotation\fP &scaleOrientation, const \fBMlVector3\fP &center)"
+.br
+.RI "Set the value of this transform\&. "
+.ti -1c
+.RI "void \fBsetTransform\fP (const \fBMlVector3\fP &t, const \fBMlRotation\fP &r, const \fBMlVector3\fP &s)"
+.br
+.ti -1c
+.RI "void \fBsetTransform\fP (const \fBMlVector3\fP &t, const \fBMlRotation\fP &r, const \fBMlVector3\fP &s, const \fBMlRotation\fP &so)"
+.br
+.ti -1c
+.RI "void \fBgetTransform\fP (\fBMlVector3\fP &translation, \fBMlRotation\fP &rotation, \fBMlVector3\fP &scaleFactor, \fBMlRotation\fP &scaleOrientation, const \fBMlVector3\fP &center) const"
+.br
+.RI "Deconstruct the transform\&. "
+.ti -1c
+.RI "void \fBgetTransform\fP (\fBMlVector3\fP &t, \fBMlRotation\fP &r, \fBMlVector3\fP &s, \fBMlRotation\fP &so) const"
+.br
+.RI "Deconstruct the transform\&. "
+.ti -1c
+.RI "void \fBgetTranslation\fP (\fBMlVector3\fP &translation)"
+.br
+.RI "Get translation component of transform\&. "
+.ti -1c
+.RI "void \fBsetTranslation\fP (const \fBMlVector3\fP newTranslation)"
+.br
+.RI "Set translation component of transform\&. "
+.ti -1c
+.RI "void \fBsetTranslationOnly\fP (const \fBMlVector3\fP translation)"
+.br
+.RI "Set translation component of transform\&. "
+.ti -1c
+.RI "void \fBapplyTranslation\fP (const \fBMlVector3\fP translation)"
+.br
+.RI "Apply a translation to this transform\&. "
+.ti -1c
+.RI "void \fBgetRotation\fP (\fBMlRotation\fP &rotation)"
+.br
+.RI "Get rotation component of transform\&. "
+.ti -1c
+.RI "void \fBgetRotation\fP (\fBMlVector3\fP &rotation)"
+.br
+.RI "Get rotation component of transform\&. "
+.ti -1c
+.RI "void \fBsetRotation\fP (const \fBMlRotation\fP newRotation)"
+.br
+.RI "@ brief Set the rotation component of the transform\&. "
+.ti -1c
+.RI "void \fBsetRotationOnly\fP (const \fBMlRotation\fP rotation)"
+.br
+.RI "Set the rotation component of the transform\&. "
+.ti -1c
+.RI "void \fBsetRotationOnly\fP (const \fBMlVector3\fP rotation)"
+.br
+.RI "Set the rotation component of the transform\&. "
+.ti -1c
+.RI "void \fBapplyRotation\fP (const \fBMlRotation\fP rotation)"
+.br
+.RI "Apply the rotation to the transform\&. "
+.ti -1c
+.RI "void \fBapplyRotation\fP (const \fBMlVector3\fP rotation)"
+.br
+.RI "Apply the rotation to the transform\&. "
+.ti -1c
+.RI "void \fBgetScale\fP (\fBMlVector3\fP &scale)"
+.br
+.RI "Get the scale component of the transform\&. "
+.ti -1c
+.RI "void \fBsetScale\fP (\fBMlScalar\fP newScale)"
+.br
+.RI "Set the scale component of the transform\&. "
+.ti -1c
+.RI "void \fBsetScale\fP (const \fBMlVector3\fP newScale)"
+.br
+.RI "Set the scale component of the transform\&. "
+.ti -1c
+.RI "void \fBsetScaleOnly\fP (const \fBMlVector3\fP scale)"
+.br
+.RI "Set the scale component of the transform\&. "
+.in -1c
+.SS "Static Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "static \fBMlTransform\fP \fBidentity\fP ()"
+.br
+.RI "Get an identity matrix\&. "
+.in -1c
+.SS "Friends"
+
+.in +1c
+.ti -1c
+.RI "\fBMlTransform\fP \fBoperator*\fP (const \fBMlTransform\fP &m1, const \fBMlTransform\fP &m2)"
+.br
+.RI "Binary multiplication of matrices\&. "
+.ti -1c
+.RI "int \fBoperator==\fP (const \fBMlTransform\fP &m1, const \fBMlTransform\fP &m2)"
+.br
+.RI "Equality comparison operator\&. "
+.ti -1c
+.RI "int \fBoperator!=\fP (const \fBMlTransform\fP &m1, const \fBMlTransform\fP &m2)"
+.br
+.RI "Inequality comparison operator\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+Specifies a transform, used to define a transformatin of a 3D object\&. 
+
+The \fB\fBMlTransform\fP\fP class manages a 4x3 affine matrix of floating-point elements\&. 
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "MlTransform::MlTransform ()\fR [inline]\fP"
+
+.PP
+Default constructor\&. 
+.SS "MlTransform::MlTransform (const \fBMlTransform\fP & trans)"
+
+.PP
+Copy constructor\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItrans\fP The other transform to copy from\&. 
+.RE
+.PP
+
+.SS "MlTransform::MlTransform (\fBMlScalar\fP a11, \fBMlScalar\fP a12, \fBMlScalar\fP a13, \fBMlScalar\fP a21, \fBMlScalar\fP a22, \fBMlScalar\fP a23, \fBMlScalar\fP a31, \fBMlScalar\fP a32, \fBMlScalar\fP a33, \fBMlScalar\fP a41, \fBMlScalar\fP a42, \fBMlScalar\fP a43)"
+
+.PP
+A constructor given all 12 elements in row-major order\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIa11\fP The m[1,1] element of the transform\&. 
+.br
+\fIa12\fP The m[1,2] element of the transform\&. 
+.br
+\fIa13\fP The m[1,3] element of the transform\&. 
+.br
+\fIa21\fP The m[2,1] element of the transform\&. 
+.br
+\fIa22\fP The m[2,2] element of the transform\&. 
+.br
+\fIa23\fP The m[2,3] element of the transform\&. 
+.br
+\fIa31\fP The m[3,1] element of the transform\&. 
+.br
+\fIa32\fP The m[3,2] element of the transform\&. 
+.br
+\fIa33\fP The m[3,3] element of the transform\&. 
+.br
+\fIa41\fP The m[4,1] element of the transform\&. 
+.br
+\fIa42\fP The m[4,3] element of the transform\&. 
+.br
+\fIa43\fP The m[4,3] element of the transform\&. 
+.RE
+.PP
+
+.SS "MlTransform::MlTransform (const \fBMlTrans\fP & m)"
+
+.PP
+A constructor from a 4x3 array of elements\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIm\fP A 4x3 array of Magic Lantern Scalars\&. 
+.RE
+.PP
+
+.SS "MlTransform::MlTransform (\fBMlScalar\fP m[4][3])"
+
+.PP
+A constructor from a 4x3 array of elements\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIm\fP A 4x3 array of Magic Lantern Scalars\&. 
+.RE
+.PP
+
+.SS "MlTransform::MlTransform (\fBMlScalar\fP m[4][4])"
+
+.PP
+A constructor from a 4x4 array of elements\&. The last column is thrown away; i\&.e not used\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIm\fP A 4x4 array of Magic Lantern Scalars\&. 
+.RE
+.PP
+
+.SH "Member Function Documentation"
+.PP 
+.SS "void MlTransform::applyRotation (const \fBMlRotation\fP rotation)"
+
+.PP
+Apply the rotation to the transform\&. Applies the rotation matrix formed from given quaternion rotation to the current transformation matrix\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIrotation\fP The rotation matrix to apply\&. 
+.RE
+.PP
+
+.SS "void MlTransform::applyRotation (const \fBMlVector3\fP rotation)"
+
+.PP
+Apply the rotation to the transform\&. Applies the rotation matrix formed from the X,Y,Z fixed angle rotations to the current transformation matrix\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIrotation\fP The rotation vector to apply\&. 
+.RE
+.PP
+
+.SS "void MlTransform::applyTranslation (const \fBMlVector3\fP translation)"
+
+.PP
+Apply a translation to this transform\&. This method applies the given X,Y,Z translations to the existing translation contained in the transform\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fItranslation\fP The translation matrix given by a vector\&. 
+.RE
+.PP
+
+.SS "\fBMlScalar\fP MlTransform::det () const"
+
+.PP
+Calculate the determinant of the matrix\&. Returns determinant of upper-left 3x3 matrix\&.
+.PP
+\fBReturns\fP
+.RS 4
+The determinant is returned as a Magic Lantern scalar\&. 
+.RE
+.PP
+
+.SS "\fBMlScalar\fP MlTransform::det3 (int r1, int r2, int r3) const"
+
+.PP
+Calculate the determinant of the matrix\&. Returns determinant of 3x3 submatrix composed of given row indices (0-3)\&.
+.PP
+\fBReturns\fP
+.RS 4
+The determinant is returned as a Magic Lantern scalar\&. 
+.RE
+.PP
+
+.SS "int MlTransform::equals (const \fBMlTransform\fP & m, \fBMlScalar\fP tolerance) const"
+
+.PP
+Equality comparison within given tolerance\&. The tolerance is determined by the square of the length of the maximum distance between the two transforms\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIm\fP The other transform matrix to compare\&. @tolerance The tolerance value to use for equality\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+If this transform is equal to the specified matrix, m, then 1 will be returned\&. Otherwise 0 will be returned if the rotations are not equal\&. 
+.RE
+.PP
+
+.SS "int MlTransform::factor (\fBMlTransform\fP & r, \fBMlVector3\fP & s, \fBMlTransform\fP & u, \fBMlVector3\fP & t, \fBMlTransform\fP & proj) const"
+
+.PP
+Deconstruct this transform matrix\&. This method factors a matrix m into 5 pieces: m = r s r^ u t, where \fBr^\fP means transpose of \fBr\fP, and \fBr\fP and \fBu\fP are rotations, \fBs\fP is a scale, and \fBt\fP is a translation\&. Any projection information is returned in \fBproj\fB\&.\fP\fP
+.PP
+\fB\fB
+.PP
+\fBParameters\fP
+.RS 4
+\fIr\fP Output parameter containing a rotation matrix\&. 
+.br
+\fIs\fP Output parameter containing a scaling vector\&. 
+.br
+\fIu\fP Output parameter containing a rotation matrix\&. 
+.br
+\fIt\fP Output parameter containing a translation vector\&. 
+.br
+\fIproj\fP Output parameter containing a projection matrix\&. 
+.RE
+.PP
+\fP\fP
+.SS "void MlTransform::getRotation (\fBMlRotation\fP & rotation)"
+
+.PP
+Get rotation component of transform\&. Gets the quaternion rotation contained in the transform matrix\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIrotation\fP The output parameter containing the rotation\&. 
+.RE
+.PP
+
+.SS "void MlTransform::getRotation (\fBMlVector3\fP & rotation)"
+
+.PP
+Get rotation component of transform\&. Gets the X,Y,Z fixed rotations contained in the transform matrix\&. Note: normalizes angles to positive degrees\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIrotation\fP The output parameter containing the rotation\&. 
+.RE
+.PP
+
+.SS "void MlTransform::getScale (\fBMlVector3\fP & scale)"
+
+.PP
+Get the scale component of the transform\&. Gets the X,Y, and Z scales of the transformation\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIscale\fP The output parameter containing the scale factor\&. 
+.RE
+.PP
+
+.SS "void MlTransform::getTransform (\fBMlVector3\fP & t, \fBMlRotation\fP & r, \fBMlVector3\fP & s, \fBMlRotation\fP & so) const\fR [inline]\fP"
+
+.PP
+Deconstruct the transform\&. Decomposes the matrix into a translation, rotation, scale, and scale orientation\&. Any projection information is discarded\&. The decomposition depends upon choice of center point for rotation and scaling, which is optional as the last parameter\&. Note that if the center is 0, decompose() is the same as \fBfactor()\fP where 't' is translation, 'u' is rotation, 's' is scaleFactor, and 'r' is ScaleOrientattion\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIt\fP The output parameter containing the translation\&. 
+.br
+\fIr\fP The output parameter containing the rotation\&. 
+.br
+\fIs\fP The output parameter containing the scale factor\&. 
+.br
+\fIso\fP The output parameter containing the scale orientation\&. 
+.RE
+.PP
+
+.SS "void MlTransform::getTransform (\fBMlVector3\fP & translation, \fBMlRotation\fP & rotation, \fBMlVector3\fP & scaleFactor, \fBMlRotation\fP & scaleOrientation, const \fBMlVector3\fP & center) const"
+
+.PP
+Deconstruct the transform\&. Decomposes the matrix into a translation, rotation, scale, and scale orientation\&. Any projection information is discarded\&. The decomposition depends upon choice of center point for rotation and scaling, which is optional as the last parameter\&. Note that if the center is 0, decompose() is the same as \fBfactor()\fP where 't' is translation, 'u' is rotation, 's' is scaleFactor, and 'r' is ScaleOrientation\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fItranslation\fP The output parameter containing the translation\&. 
+.br
+\fIrotation\fP The output parameter containing the rotation\&. 
+.br
+\fIscaleFactor\fP The output parameter containing the scale factor\&. 
+.br
+\fIscaleOrientation\fP The output parameter containing the scale orientation\&. 
+.br
+\fIcenter\fP The output parameter containing the center of rotation\&. 
+.RE
+.PP
+
+.SS "void MlTransform::getTranslation (\fBMlVector3\fP & translation)"
+
+.PP
+Get translation component of transform\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItranslation\fP The output parameter containing the translation\&. 
+.RE
+.PP
+
+.SS "const \fBMlTrans\fP & MlTransform::getValue () const\fR [inline]\fP"
+
+.PP
+Get the value of the transform\&. 
+.PP
+\fBReturns\fP
+.RS 4
+The value of the transform is returned as a 4x3 array of elements\&. 
+.RE
+.PP
+
+.SS "void MlTransform::getValue (\fBMlTrans\fP & m) const"
+
+.PP
+Get the value of the transform\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIm\fP The value of the transform is returned as a 4x3 array of elements\&. 
+.RE
+.PP
+
+.SS "static \fBMlTransform\fP MlTransform::identity ()\fR [static]\fP"
+
+.PP
+Get an identity matrix\&. 
+.PP
+\fBReturns\fP
+.RS 4
+A \fB\fBMlTransform\fP\fP is returned\&. 
+.RE
+.PP
+
+.SS "\fBMlTransform\fP MlTransform::inverse () const"
+
+.PP
+Calculate the inverse of the matrix\&. The results are undefined for singular matrices\&. This algorithm uses LU decompostion\&.
+.PP
+\fBReturns\fP
+.RS 4
+The inverse is returned as a transform matrix\&. 
+.RE
+.PP
+
+.SS "int MlTransform::isIdentity () const"
+
+.PP
+Determine whether this matrix is an identity matrix\&. 
+.PP
+\fBReturns\fP
+.RS 4
+If this matrix is an identity matrix, then 1 will be returned\&. Otherwise 0 will be returned\&. 
+.RE
+.PP
+
+.SS "int MlTransform::isZero () const"
+
+.PP
+Determine whether this matrix is all zeros\&. 
+.PP
+\fBReturns\fP
+.RS 4
+If this matrix contains all zeros, then 1 will be returned\&. Otherwise 0 will be returned\&. 
+.RE
+.PP
+
+.SS "void MlTransform::makeIdentity ()"
+
+.PP
+Sets this matrix to be identity\&. 
+.SS "void MlTransform::multDirMatrix (const \fBMlVector3\fP & src, \fBMlVector3\fP & dst) const"
+
+.PP
+Multiply a vector by this matrix\&. This method multiplies a given row vector by matrix, giving a vector result\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIsrc\fP Assumed to be a direction vector, so translation part of matrix is ignored\&. 
+.br
+\fIdst\fP The resulting vector\&. 
+.RE
+.PP
+
+.SS "\fBMlTransform\fP & MlTransform::multLeft (const \fBMlTransform\fP & m)"
+
+.PP
+Multiply this matrix by m\&. This method multiplies the matrix by the given matrix, m, on its left: \fIthis = m * this\fP\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIm\fP The matrix to multiply\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+The product is returned as a transform\&. 
+.RE
+.PP
+
+.SS "void MlTransform::multMatrixVec (const \fBMlVector3\fP & src, \fBMlVector3\fP & dst) const"
+
+.PP
+Multiply this matrix by a vector\&. This method multiplies the matrix by a given column vector, giving a vector result\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIsrc\fP The vector to multiply\&. 
+.br
+\fIdst\fP The resulting vector\&. 
+.RE
+.PP
+
+.SS "\fBMlTransform\fP & MlTransform::multRight (const \fBMlTransform\fP & m)"
+
+.PP
+Multiply this matrix by m\&. This method multiplies the matrix by the given matrix, m, on its right: \fIthis = this * m\fP\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIm\fP The matrix to multiply\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+The product is returned as a transform\&. 
+.RE
+.PP
+
+.SS "void MlTransform::multVecMatrix (const \fBMlVector3\fP & src, \fBMlVector3\fP & dst) const"
+
+.PP
+Multiply a vector by this matrix\&. This method multiplies a given row vector by this matrix, giving a vector result\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIsrc\fP The vector to multiply\&. 
+.br
+\fIdst\fP The resulting vector\&. 
+.RE
+.PP
+
+.SS "MlTransform::operator \fBMlScalar\fP * ()\fR [inline]\fP"
+
+.PP
+Cast operator: returns pointer to storage of first element\&. 
+.SS "MlTransform::operator \fBMlTrans\fP & ()\fR [inline]\fP"
+
+.PP
+Cast operator: returns reference to 4x3 array\&. 
+.SS "\fBMlTransform\fP & MlTransform::operator*= (const \fBMlTransform\fP & m)\fR [inline]\fP"
+
+.PP
+Multiplication operator\&. Performs right multiplication with another matrix, \fIthis = this * m\fP\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIm\fP The matrix to multiply this one by\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+The product of the multiplication is returned as another transform\&. 
+.RE
+.PP
+
+.SS "\fBMlTransform\fP & MlTransform::operator= (const \fBMlRotation\fP & q)\fR [inline]\fP"
+
+.PP
+Assignment operator\&. Sets the value of the transform from a rotation\&. 
+.SS "\fBMlTransform\fP & MlTransform::operator= (const \fBMlTrans\fP & m)"
+
+.PP
+Assignment operator\&. Sets the value of the transform from 4x3 array of elements\&. 
+.SS "\fBMlTransform\fP & MlTransform::operator= (const \fBMlTransform\fP & m)"
+
+.PP
+Assignment operator\&. Sets the value of the transform from another transform\&. 
+.SS "\fBMlTransform\fP & MlTransform::operator= (\fBMlTrans\fP & m)\fR [inline]\fP"
+
+.SS "\fBMlVector3\fP & MlTransform::operator[] (int i)\fR [inline]\fP"
+
+.PP
+Index operator\&. This operator makes the transform look like a usual matrix (so you can do m[i][j])\&. 
+.SS "const \fBMlVector3\fP & MlTransform::operator[] (int i) const\fR [inline]\fP"
+
+.PP
+Index operator for const versions\&. This operator makes the transform look like a usual matrix (so you can do m[i][j])\&. 
+.SS "void MlTransform::setRotation (const \fBMlRotation\fP newRotation)"
+
+.PP
+@ brief Set the rotation component of the transform\&. Sets matrix to the rotation matrix given by the new rotation\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fInewRotation\fP The rotation to set\&. 
+.RE
+.PP
+
+.SS "void MlTransform::setRotationOnly (const \fBMlRotation\fP rotation)"
+
+.PP
+Set the rotation component of the transform\&. Sets only the rotation matrix of the transform to the rotation specified by the given rotation quaternion, without otherwise disturbing the rest of the transformation matrix\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIrotation\fP The rotation matrix to set\&. 
+.RE
+.PP
+
+.SS "void MlTransform::setRotationOnly (const \fBMlVector3\fP rotation)"
+
+.PP
+Set the rotation component of the transform\&. Sets only the rotation matrix of the transform to the X,Y,Z fixed angle rotations specified by the given rotation vector, without otherwise disturbing the rest of the transformation matrix\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIrotation\fP The rotation vector to set\&. 
+.RE
+.PP
+
+.SS "void MlTransform::setScale (const \fBMlVector3\fP newScale)"
+
+.PP
+Set the scale component of the transform\&. Sets the new scale of the matrix to given nonuniform vector scale\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fInewScale\fP The nonuniform scale factors to set\&. 
+.RE
+.PP
+
+.SS "void MlTransform::setScale (\fBMlScalar\fP newScale)"
+
+.PP
+Set the scale component of the transform\&. Sets the new scale of the matrix to the given uniform scale\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fInewScale\fP The scale factor to set\&. 
+.RE
+.PP
+
+.SS "void MlTransform::setScaleOnly (const \fBMlVector3\fP scale)"
+
+.PP
+Set the scale component of the transform\&. Sets only the scales of the given transform to the X,Y,Z nonuniform scales contained in the given new scale vector, without otherwise disturbing the rest of the transformation matrix\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIscae\fP The nonuniform scale factors to set\&. 
+.RE
+.PP
+
+.SS "void MlTransform::setTransform (const \fBMlVector3\fP & t, const \fBMlRotation\fP & r, const \fBMlVector3\fP & s)\fR [inline]\fP"
+
+.SS "void MlTransform::setTransform (const \fBMlVector3\fP & t, const \fBMlRotation\fP & r, const \fBMlVector3\fP & s, const \fBMlRotation\fP & so)\fR [inline]\fP"
+
+.SS "void MlTransform::setTransform (const \fBMlVector3\fP & translation, const \fBMlRotation\fP & rotation, const \fBMlVector3\fP & scaleFactor, const \fBMlRotation\fP & scaleOrientation, const \fBMlVector3\fP & center)"
+
+.PP
+Set the value of this transform\&. Composes the matrix based on a translation, rotation, scale, orientation for scale, and center\&. The 'center' is the center point for scaling and rotation\&. The 'scaleOrientation' chooses the primary axes for the scale\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fItranslation\fP The translation vector\&. 
+.br
+\fIrotation\fP The rotation matrix\&. 
+.br
+\fIscaleFactor\fP The scale vector\&. 
+.br
+\fIscaleRotation\fP The scale rotation matrix\&. 
+.br
+\fIcenter\fP The center vector\&. 
+.RE
+.PP
+
+.SS "void MlTransform::setTransform (const \fBMlVector3\fP translation, const \fBMlVector3\fP rotation, const \fBMlVector3\fP nonuniformScale, \fBMlScalar\fP scale)"
+
+.PP
+Set the value of this transform\&. This method sets the given transform to the matrix constructed from the given translation, rotation, and nonuniformScale*scale vector\&.
+.PP
+Note: This method uses scale - rotate - translate order with rotation order Z-Y-X\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fItranslation\fP The translation vector\&. 
+.br
+\fIrotation\fP The rotation vector\&. 
+.br
+\fInonuniformScale\fP The nonuniform scale vector\&. 
+.br
+\fIscale\fP The scale vector\&. 
+.RE
+.PP
+
+.SS "void MlTransform::setTransform (const \fBMlVector3\fP translation, const \fBMlVector3\fP rotation, const \fBMlVector3\fP scale)"
+
+.PP
+Set the value of this transform\&. This method sets the given transform to the matrix constructed from the given translation, fixed rotation, and scale vectors\&.
+.PP
+Note: This method uses scale - rotate - translate order with rotation order Z-Y-X\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fItranslation\fP The translation vector\&. 
+.br
+\fIrotation\fP The rotation vector\&. 
+.br
+\fIscale\fP The scale vector\&. 
+.RE
+.PP
+
+.SS "void MlTransform::setTranslation (const \fBMlVector3\fP newTranslation)"
+
+.PP
+Set translation component of transform\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fInewTranslation\fP The translation matrix given by a vector\&. 
+.RE
+.PP
+
+.SS "void MlTransform::setTranslationOnly (const \fBMlVector3\fP translation)"
+
+.PP
+Set translation component of transform\&. Sets only the translation of the given transform to the X,Y,Z translations contained in the given new translation vector, without otherwise disturbing the rest of the transformation matrix\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fItranslation\fP The translation matrix given by a vector\&. 
+.RE
+.PP
+
+.SS "void MlTransform::setValue (const \fBMlTrans\fP & m)"
+
+.PP
+Set the value from a 4x3 array of elements\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIm\fP A 4x3 array of Magic Lantern Scalars\&. 
+.RE
+.PP
+
+.SS "\fBMlTransform\fP MlTransform::transpose () const"
+
+.PP
+Compute the tranpose of the matrix\&. 
+.PP
+\fBReturns\fP
+.RS 4
+The transpose is returned as a transform matrix\&. 
+.RE
+.PP
+
+.SH "Friends And Related Symbol Documentation"
+.PP 
+.SS "int operator!= (const \fBMlTransform\fP & m1, const \fBMlTransform\fP & m2)\fR [friend]\fP"
+
+.PP
+Inequality comparison operator\&. 
+.PP
+\fBReturns\fP
+.RS 4
+If the matrices are not equal, then 1 will be returned\&. Otherwise 0 will be returned\&. 
+.RE
+.PP
+
+.SS "\fBMlTransform\fP operator* (const \fBMlTransform\fP & m1, const \fBMlTransform\fP & m2)\fR [friend]\fP"
+
+.PP
+Binary multiplication of matrices\&. 
+.PP
+\fBReturns\fP
+.RS 4
+The product of the multiplication is returned as another transform\&. 
+.RE
+.PP
+
+.SS "int operator== (const \fBMlTransform\fP & m1, const \fBMlTransform\fP & m2)\fR [friend]\fP"
+
+.PP
+Equality comparison operator\&. 
+.PP
+\fBReturns\fP
+.RS 4
+If the matrices are equal, then 1 will be returned\&. Otherwise 0 will be returned\&. 
+.RE
+.PP
+
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-math from the source code\&.

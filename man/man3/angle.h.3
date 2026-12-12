@@ -1,0 +1,186 @@
+.TH "math/angle.h" 3 "Version 1.0.0" "mle-core-math" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+math/angle.h \- This file contains utilities for doing conversions to angles, which use 2PI == 0x10000 in fixed-point mode and regular floating-point values in float mode\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+\fR#include <math/scalar\&.h>\fP
+.br
+
+.SS "Macros"
+
+.in +1c
+.ti -1c
+.RI "#define \fBML_ANGLE_ZERO\fP   \fBML_SCALAR_ZERO\fP"
+.br
+.RI "The angle value for 0\&. "
+.ti -1c
+.RI "#define \fBML_ANGLE_TWO_PI\fP   \fBML_SCALAR_ONE\fP"
+.br
+.RI "The angle value for 2PI\&. "
+.ti -1c
+.RI "#define \fBML_ANGLE_PI\fP   \fBML_SCALAR_HALF\fP"
+.br
+.RI "The angle value for PI\&. "
+.ti -1c
+.RI "#define \fBML_ANGLE_PI_HALF\fP   \fBML_SCALAR\fP(0\&.25f)"
+.br
+.ti -1c
+.RI "#define \fBML_ANGLE_PI_FOURTH\fP   \fBML_SCALAR\fP(0\&.125f)"
+.br
+.in -1c
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMlScalar\fP \fBmlAngleToDegrees\fP (const \fBMlScalar\fP a)"
+.br
+.RI "Convert angle to degrees [z = a * 360]\&. "
+.ti -1c
+.RI "\fBMlScalar\fP \fBmlAngleToRadians\fP (const \fBMlScalar\fP a)"
+.br
+.RI "Convert angle to radians [z = a * 2PI]\&. "
+.ti -1c
+.RI "\fBMlScalar\fP \fBmlDegreesToAngle\fP (const \fBMlScalar\fP s)"
+.br
+.RI "Convert degrees to angle [z = s / 360]\&. "
+.ti -1c
+.RI "\fBMlScalar\fP \fBmlRadiansToAngle\fP (const \fBMlScalar\fP s)"
+.br
+.RI "Convert radians to angle [z = s / 2PI]\&. "
+.ti -1c
+.RI "float \fBmlAngleToFloat\fP (const \fBMlScalar\fP a)"
+.br
+.RI "Convert an angle to a floating-point value\&. "
+.ti -1c
+.RI "\fBMlScalar\fP \fBmlFloatToAngle\fP (const float f)"
+.br
+.RI "Convert a floating-point value to a Magic Lantern scalar value\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+This file contains utilities for doing conversions to angles, which use 2PI == 0x10000 in fixed-point mode and regular floating-point values in float mode\&. 
+
+
+.SH "Macro Definition Documentation"
+.PP 
+.SS "#define ML_ANGLE_PI   \fBML_SCALAR_HALF\fP"
+
+.PP
+The angle value for PI\&. 
+.SS "#define ML_ANGLE_PI_FOURTH   \fBML_SCALAR\fP(0\&.125f)"
+
+.SS "#define ML_ANGLE_PI_HALF   \fBML_SCALAR\fP(0\&.25f)"
+
+.SS "#define ML_ANGLE_TWO_PI   \fBML_SCALAR_ONE\fP"
+
+.PP
+The angle value for 2PI\&. 
+.SS "#define ML_ANGLE_ZERO   \fBML_SCALAR_ZERO\fP"
+
+.PP
+The angle value for 0\&. 
+.SH "Function Documentation"
+.PP 
+.SS "\fBMlScalar\fP mlAngleToDegrees (const \fBMlScalar\fP a)\fR [inline]\fP"
+
+.PP
+Convert angle to degrees [z = a * 360]\&. The \fBmlAngleToDegrees()\fP function converts the specified angle value into degrees by multiplying it by 360\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIa\fP The angle to convert, as a Magic Lantern scalar\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A Magic Lantern scalar primitive is returned\&. 
+.RE
+.PP
+
+.SS "float mlAngleToFloat (const \fBMlScalar\fP a)\fR [inline]\fP"
+
+.PP
+Convert an angle to a floating-point value\&. The \fBmlAngleToFloat()\fP function converts an angle represented as a Magic Lantern scalar primitive into its floating-point representation\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIa\fP The angle represented as a Magic Lantern scalar primitive\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+The angle is returned as a floating-point value\&. 
+.RE
+.PP
+
+.SS "\fBMlScalar\fP mlAngleToRadians (const \fBMlScalar\fP a)\fR [inline]\fP"
+
+.PP
+Convert angle to radians [z = a * 2PI]\&. The \fBmlAngleToRadians()\fP function converts the specified angle value into radians by multiplying it by 2PI\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIa\fP The angle to convert, as a Magic Lantern scalar\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A Magic Lantern scalar primitive is returned\&. 
+.RE
+.PP
+
+.SS "\fBMlScalar\fP mlDegreesToAngle (const \fBMlScalar\fP s)\fR [inline]\fP"
+
+.PP
+Convert degrees to angle [z = s / 360]\&. The \fBmlDegreesToAngle()\fP function converts the specified degree value into an angle by dividing it by 360\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIs\fP The degree to convert, as a Magic Lantern scalar\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A Magic Lantern scalar primitive is returned\&. 
+.RE
+.PP
+
+.SS "\fBMlScalar\fP mlFloatToAngle (const float f)\fR [inline]\fP"
+
+.PP
+Convert a floating-point value to a Magic Lantern scalar value\&. The \fBmlFloatToAngle()\fP function converts an angle represented as a floating-point value into its Magic Lantern scalar representation\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIf\fP The angle represented as a floating-point value\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+The angle is returned as a Magic Lantern scalar primitive\&. 
+.RE
+.PP
+
+.SS "\fBMlScalar\fP mlRadiansToAngle (const \fBMlScalar\fP s)\fR [inline]\fP"
+
+.PP
+Convert radians to angle [z = s / 2PI]\&. The \fBmlRadiansToAngle()\fP function converts the specified radian value into an angle by dividing it by 2PI\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIs\fP The degree to convert, as a Magic Lantern scalar\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A Magic Lantern scalar primitive is returned\&. 
+.RE
+.PP
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-math from the source code\&.
