@@ -22,5 +22,6 @@ Actions CI for Visual Studio 2022
 # Documentation
 Documentation on the Magic Lantern math library can be found at:
 
+  * [mle-core-math API reference](https://magic-lantern-studio.github.io/mle-core-math/) (the public headers, also as Unix manual pages)
   * [mle-core-math wiki](https://github.com/magic-lantern-studio/mle-core-math/wiki)
   * [mle-documentation project wiki](https://github.com/magic-lantern-studio/mle-documentation/wiki)
