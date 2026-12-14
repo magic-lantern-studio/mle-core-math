@@ -3,6 +3,14 @@ QT -= gui
 TEMPLATE = lib
 DEFINES += MLMATH_LIBRARY
 
+# The Debug library is named libmlmathd, so that both can be installed.
+TARGET = mlmath
+CONFIG(debug, debug|release) {
+    TARGET = mlmathd
+    DEFINES += MLE_DEBUG
+}
+VERSION = 1.0.0
+
 CONFIG += c++11
 
 # The following define makes your compiler emit warnings if you use
@@ -11,9 +19,14 @@ CONFIG += c++11
 # deprecated API in order to know how to port your code away from it.
 DEFINES += QT_DEPRECATED_WARNINGS
 
-DEFINES += MLE_NOT_DLL
+DEFINES += MLMATH_EXPORTS ML_MATH_DEBUG=0 ML_FIXED_POINT=0
 
-INCLUDEPATH += $$PWD/../../common/include /opt/MagicLantern/include
+# MLE_ROOT, /opt/MagicLantern if not set, has the headers of the other
+# libraries and takes the install.
+MLE_ROOT = $$(MLE_ROOT)
+isEmpty(MLE_ROOT): MLE_ROOT = /opt/MagicLantern
+
+INCLUDEPATH += $$PWD/../../common/include $$MLE_ROOT/include
 
 # You can also make your code fail to compile if it uses deprecated APIs.
 # In order to do so, uncomment the following line.
@@ -34,7 +47,6 @@ SOURCES += \
 
 HEADERS += \
     $$PWD/../../common/include/math/3dmath.h \
-    $$PWD/../../common/include/math/anglebr.h \
     $$PWD/../../common/include/math/angle.h \
     $$PWD/../../common/include/math/asine.h \
     $$PWD/../../common/include/math/atan.h \
@@ -48,11 +60,20 @@ HEADERS += \
     $$PWD/../../common/include/math/trig.h \
     $$PWD/../../common/include/math/vector.h
 
-# Default rules for deployment.
+# Make the static library too, from the objects of the shared one.
 unix {
-    target.path = /opt/MagicLantern/lib
-    headers.path = /opt/MagicLantern/include/math
-    headers.files = $$HEADERS
-    INSTALLS += target headers
+    STATIC_LIB = lib$${TARGET}.a
+    QMAKE_POST_LINK = $(DEL_FILE) $$STATIC_LIB && $(AR) $$STATIC_LIB $(OBJECTS)
+    QMAKE_CLEAN += $$STATIC_LIB
 }
-#!isEmpty(target.path): INSTALLS += target
+
+# Default rules for deployment, into MLE_ROOT.
+unix {
+    target.path = $$MLE_ROOT/lib
+    staticlib.path = $$MLE_ROOT/lib
+    staticlib.files = $$OUT_PWD/$$STATIC_LIB
+    staticlib.CONFIG += no_check_exist
+    headers.path = $$MLE_ROOT/include/math
+    headers.files = $$HEADERS
+    INSTALLS += target staticlib headers
+}
