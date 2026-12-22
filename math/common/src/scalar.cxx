@@ -69,9 +69,9 @@ mlPowInt( const MlScalar x, const int i )
 
     // Now pick up signs of x, i.
 
-    int sign = x < ML_SCALAR_ZERO;
-    MlScalar op = x < ML_SCALAR_ZERO ? -x : x;
     unsigned long exp = i < 0 ? -i : i;
+    int sign = (x < ML_SCALAR_ZERO) && isOdd(exp);  // even powers are positive
+    MlScalar op = x < ML_SCALAR_ZERO ? -x : x;
     if (i < 0) {
         op = mlReciprocal(op);
     }

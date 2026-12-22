@@ -23,8 +23,6 @@ Use `Release` in place of `Debug` to test the Release library.
 * The `Release` build also compiles the tests in
   `math/linux/libmlmathtest/libmlmathtest`, so a change there affects both
   platforms.
-* One test is disabled: `mlPowInt()` returns a negative result for a negative
-  base raised to an even power.
 
 The GitHub Action *Unit Tests (Windows 11)* runs these tests after the Windows
 build of `master` has completed.
