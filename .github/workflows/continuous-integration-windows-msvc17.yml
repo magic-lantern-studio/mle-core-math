@@ -12,8 +12,12 @@ env:
   
 jobs:
   windows-build:
-    name: Windows Build
+    name: Windows Build (${{ matrix.configuration }})
     runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        configuration: [ Debug, Release ]
 
     steps:
       - name: Checkout repository
@@ -30,15 +34,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir %MLE_ROOT%
-          gh run download --repo magic-lantern-studio/mle-core-util --name mle-core-util-windows-Release --dir %MLE_ROOT%
+          gh run download --repo magic-lantern-studio/mle-core-util --name mle-core-util-windows-${{ matrix.configuration }} --dir %MLE_ROOT%
           dir /s /b %MLE_ROOT%
       - name: Build with msbuild
         shell: cmd
         run: |
           cd math\win32\build\msvc17
-          msbuild mlmath.sln /p:Configuration=Release /p:Platform=x64
+          msbuild mlmath.sln /p:Configuration=${{ matrix.configuration }} /p:Platform=x64
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: mle-core-math-windows-Release
+          name: mle-core-math-windows-${{ matrix.configuration }}
           path: ${{ env.MLE_ROOT }}
