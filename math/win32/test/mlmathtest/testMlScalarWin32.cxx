@@ -91,10 +91,10 @@ TEST(MlScalarTest, PowInt) {
     EXPECT_SCALAR(mlPowInt(S(-2), 3), -8);
 }
 
-// Disabled: mlPowInt() negates the result for every negative base, so it
-// returns -4 here. Remove DISABLED_ when scalar.cxx is fixed.
-TEST(MlScalarTest, DISABLED_PowIntNegativeBaseEvenExponent) {
+TEST(MlScalarTest, PowIntNegativeBaseEvenExponent) {
     EXPECT_SCALAR(mlPowInt(S(-2), 2), 4);
+    EXPECT_SCALAR(mlPowInt(S(-2), -2), 0.25f);
+    EXPECT_SCALAR(mlPowInt(S(-2), -3), -0.125f);
 }
 
 TEST(MlScalarTest, EqualAbsErr) {
