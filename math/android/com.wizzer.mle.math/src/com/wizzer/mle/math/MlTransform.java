@@ -523,8 +523,7 @@ public class MlTransform
 		float PRECISION_LIMIT = (float)1.0e-15;
 
 	    // Is the submatrix A singular?
-	    temp = det_1 / (pos - neg);
-	    if (Math.abs(temp) < PRECISION_LIMIT)
+	    if ((det_1 == MlScalar.ML_SCALAR_ZERO) || (Math.abs(det_1 / (pos - neg)) < PRECISION_LIMIT))
 	        return new MlTransform(m_matrix);
 
 	    // Calculate inverse(A) = adj(A) / det(A)
@@ -972,19 +971,19 @@ public class MlTransform
         }
         
         // Get Y rotation
-        r[1] = MlAngle.angleToDegrees((float)Math.asin(t[2][0]));
+        r[1] = (float)Math.toDegrees(Math.asin(t[2][0]));
 
         if (Math.abs(t[2][0] - MlScalar.ML_SCALAR_ONE) > 0.001) 
         {
             // Get X and Z rotations
-            r[0] = MlAngle.angleToDegrees((float)Math.atan2(-t[2][1],t[2][2]));
-            r[2] = MlAngle.angleToDegrees((float)Math.atan2(-t[1][0],t[0][0]));
+            r[0] = (float)Math.toDegrees(Math.atan2(-t[2][1],t[2][2]));
+            r[2] = (float)Math.toDegrees(Math.atan2(-t[1][0],t[0][0]));
         } else
         {
             // Have Gimbal lock -- lost Z degree of freedom, so
             // express rotation as only a X rotation.
             // This can be avoided by moving to quaternion rotations!
-            r[0] = MlAngle.angleToDegrees((float)Math.atan2(t[0][1],t[2][1]));
+            r[0] = (float)Math.toDegrees(Math.atan2(t[0][1],t[2][1]));
             r[2] = MlScalar.ML_SCALAR_ZERO;
         }
 
@@ -1009,7 +1008,7 @@ public class MlTransform
         // Apply Z Rotation
         if (r[2] != MlScalar.ML_SCALAR_ZERO)
         {
-            float angle = MlAngle.degreesToAngle(r[2]);
+            float angle = (float)Math.toRadians(r[2]);
             float sz = (float)Math.sin(angle);
             float cz = (float)Math.cos(angle);
             mat.m_matrix[0][0] = cz;
@@ -1026,7 +1025,7 @@ public class MlTransform
         // Apply Y Rotation
         if (r[1] != MlScalar.ML_SCALAR_ZERO)
         {
-            float angle = MlAngle.degreesToAngle(r[1]);
+            float angle = (float)Math.toRadians(r[1]);
             float sy = (float)Math.sin(angle);
             float cy = (float)Math.cos(angle);
             mat.m_matrix[0][0] = cy;
@@ -1043,7 +1042,7 @@ public class MlTransform
         // Apply X Rotation
         if (r[0] != MlScalar.ML_SCALAR_ZERO)
         {
-            float angle = MlAngle.degreesToAngle(r[0]);
+            float angle = (float)Math.toRadians(r[0]);
             float sx = (float)Math.sin(angle);
             float cx = (float)Math.cos(angle);
             mat.m_matrix[0][0]= MlScalar.ML_SCALAR_ONE;

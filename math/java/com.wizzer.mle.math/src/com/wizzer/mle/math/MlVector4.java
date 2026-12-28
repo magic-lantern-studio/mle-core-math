@@ -201,7 +201,7 @@ public class MlVector4
         m_vector[0] = x;
         m_vector[1] = y;
         m_vector[2] = z;
-        m_vector[2] = w;
+        m_vector[3] = w;
         
         return this;
     }

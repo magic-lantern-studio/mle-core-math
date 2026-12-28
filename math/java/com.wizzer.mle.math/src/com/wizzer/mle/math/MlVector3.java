@@ -463,24 +463,24 @@ public class MlVector3
         float d, max = -21.234f;
 
         axis.m_vector[0] = MlScalar.ML_SCALAR_ONE;     // +x axis
-        if ((d = dot(axis)) > max) { max = d; bestAxis = axis; }
+        if ((d = dot(axis)) > max) { max = d; bestAxis = new MlVector3(axis); }
 
         axis.m_vector[0] = -MlScalar.ML_SCALAR_ONE;    // -x axis
-        if ((d = dot(axis)) > max) { max = d; bestAxis = axis; }
+        if ((d = dot(axis)) > max) { max = d; bestAxis = new MlVector3(axis); }
         axis.m_vector[0] = MlScalar.ML_SCALAR_ZERO;
 
         axis.m_vector[1] = MlScalar.ML_SCALAR_ONE;     // +y axis
-        if ((d = dot(axis)) > max) { max = d; bestAxis = axis; }
+        if ((d = dot(axis)) > max) { max = d; bestAxis = new MlVector3(axis); }
 
         axis.m_vector[1] = -MlScalar.ML_SCALAR_ONE;    // -y axis
-        if ((d = dot(axis)) > max) { max = d; bestAxis = axis; }
+        if ((d = dot(axis)) > max) { max = d; bestAxis = new MlVector3(axis); }
         axis.m_vector[1] = MlScalar.ML_SCALAR_ZERO;
 
         axis.m_vector[2] = MlScalar.ML_SCALAR_ONE;     // +z axis
-        if ((d = dot(axis)) > max) { max = d; bestAxis = axis; }
+        if ((d = dot(axis)) > max) { max = d; bestAxis = new MlVector3(axis); }
 
         axis.m_vector[2] = -MlScalar.ML_SCALAR_ONE;    // -z axis
-        if ((d = dot(axis)) > max) { max = d; bestAxis = axis; }
+        if ((d = dot(axis)) > max) { max = d; bestAxis = new MlVector3(axis); }
 
         return bestAxis;
     }
