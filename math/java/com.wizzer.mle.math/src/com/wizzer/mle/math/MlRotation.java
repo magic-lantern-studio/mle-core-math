@@ -137,8 +137,8 @@ public class MlRotation
 
         if ((len = q.length()) > 0.00001f)
         {
-            axis = q.mul(1 / len);
-            radians[0] = MlAngle.angleToRadians(2 * (float)Math.acos(m_quat[3]));
+            axis.setValue(q.mul(1 / len));
+            radians[0] = 2 * (float)Math.acos(m_quat[3]);
         } else
         {
             axis.setValue(MlScalar.ML_SCALAR_ZERO, MlScalar.ML_SCALAR_ZERO, MlScalar.ML_SCALAR_ONE);
@@ -171,7 +171,7 @@ public class MlRotation
         m.m_matrix[3][1] = MlScalar.ML_SCALAR_ZERO;
         m.m_matrix[3][2] = MlScalar.ML_SCALAR_ZERO;
 
-        matrix = m;
+        matrix.setValue(m);
     }
     
 	/**
@@ -295,13 +295,13 @@ public class MlRotation
         q.setValue(axis);
         q.normalize();
 
-        q.mul((float)Math.sin(MlAngle.radiansToAngle((radians * MlScalar.ML_SCALAR_HALF))));
+        q.mul((float)Math.sin(radians * MlScalar.ML_SCALAR_HALF));
 
         m_quat[0] = q.m_vector[0];
         m_quat[1] = q.m_vector[1];
         m_quat[2] = q.m_vector[2];
 
-        m_quat[3] = (float)Math.cos(MlAngle.radiansToAngle((radians * MlScalar.ML_SCALAR_HALF)));
+        m_quat[3] = (float)Math.cos(radians * MlScalar.ML_SCALAR_HALF);
 
         return this;
     }

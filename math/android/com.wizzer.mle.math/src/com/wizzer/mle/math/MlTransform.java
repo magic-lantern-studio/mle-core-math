@@ -36,7 +36,7 @@ package com.wizzer.mle.math;
 public class MlTransform
 {
     // The internal matrix.
-    public float[][] m_matrix = null;
+    public float[][] m_matrix = new float[4][3];
     
     /**
      * The default constructor.
@@ -263,12 +263,14 @@ public class MlTransform
         float       det_sign;   /* -1 if det < 0, 1 if det > 0 */
         float       scratch;
         int         i, j;
-        int[]       junk = new int[0];
+        int[]       junk = new int[1];
         MlTransform a = new MlTransform();
         MlTransform b = new MlTransform();
         MlTransform si = new MlTransform();
         float[]     evalues = new float[3];
         MlVector3[] evectors = new MlVector3[3];
+        for (i = 0; i < 3; i++)
+            evectors[i] = new MlVector3();
         
         a.setValue(this);
         proj.makeIdentity();
@@ -291,7 +293,8 @@ public class MlTransform
             return false;  // Singular.
         
         /* (4) B = A * A^  (here A^ means A transpose) */
-        b.setValue(a.mul(a.transpose()));
+        b.setValue(a);
+        b.mul(a.transpose());
         
         b.jacobi3(evalues, evectors, junk);
 
@@ -313,7 +316,10 @@ public class MlTransform
         
         /* (5) Compute U = R^ S! R A. */
         //u.setValue(r.mul(si.mul(r.transpose().mul(a))));
-        u.setValue(((r.mul(si)).mul(r.transpose()).mul(a)));
+        u.setValue(r);
+        u.mul(si);
+        u.mul(r.transpose());
+        u.mul(a);
         
         return true;
     }
@@ -523,15 +529,15 @@ public class MlTransform
 
 	    // Calculate inverse(A) = adj(A) / det(A)
 	    det_1 = 1 / det_1;
-	    result[0][0] =  ((m_matrix[1][1] * m_matrix[2][2]) - (m_matrix[1][2] * m_matrix[2][1]) * det_1);
-	    result[1][0] = -((m_matrix[1][0] * m_matrix[2][2]) - (m_matrix[1][2] * m_matrix[2][0]) * det_1);
-	    result[2][0] =  ((m_matrix[1][0] * m_matrix[2][1]) - (m_matrix[1][1] * m_matrix[2][0]) * det_1);
-	    result[0][1] = -((m_matrix[0][1] * m_matrix[2][2]) - (m_matrix[0][2] * m_matrix[2][1]) * det_1);
-	    result[1][1] =  ((m_matrix[0][0] * m_matrix[2][2]) - (m_matrix[0][2] * m_matrix[2][0]) * det_1);
-	    result[2][1] = -((m_matrix[0][0] * m_matrix[2][1]) - (m_matrix[0][1] * m_matrix[2][0]) * det_1);
-	    result[0][2] =  ((m_matrix[0][1] * m_matrix[1][2]) - (m_matrix[0][2] * m_matrix[1][1]) * det_1);
-	    result[1][2] = -((m_matrix[0][0] * m_matrix[1][2]) - (m_matrix[0][2] * m_matrix[1][0]) * det_1);
-	    result[2][2] =  ((m_matrix[0][0] * m_matrix[1][1]) - (m_matrix[0][1] * m_matrix[1][0]) * det_1);
+	    result[0][0] =  (((m_matrix[1][1] * m_matrix[2][2]) - (m_matrix[1][2] * m_matrix[2][1])) * det_1);
+	    result[1][0] = -(((m_matrix[1][0] * m_matrix[2][2]) - (m_matrix[1][2] * m_matrix[2][0])) * det_1);
+	    result[2][0] =  (((m_matrix[1][0] * m_matrix[2][1]) - (m_matrix[1][1] * m_matrix[2][0])) * det_1);
+	    result[0][1] = -(((m_matrix[0][1] * m_matrix[2][2]) - (m_matrix[0][2] * m_matrix[2][1])) * det_1);
+	    result[1][1] =  (((m_matrix[0][0] * m_matrix[2][2]) - (m_matrix[0][2] * m_matrix[2][0])) * det_1);
+	    result[2][1] = -(((m_matrix[0][0] * m_matrix[2][1]) - (m_matrix[0][1] * m_matrix[2][0])) * det_1);
+	    result[0][2] =  (((m_matrix[0][1] * m_matrix[1][2]) - (m_matrix[0][2] * m_matrix[1][1])) * det_1);
+	    result[1][2] = -(((m_matrix[0][0] * m_matrix[1][2]) - (m_matrix[0][2] * m_matrix[1][0])) * det_1);
+	    result[2][2] =  (((m_matrix[0][0] * m_matrix[1][1]) - (m_matrix[0][1] * m_matrix[1][0])) * det_1);
 	
 	    // Calculate -C * inverse(A)
 	    result[3][0] = -( (m_matrix[3][0] * result[0][0]) + 
